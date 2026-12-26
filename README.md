@@ -22,3 +22,6 @@ Sans variables serveur, le site permet de parcourir et de tester la constitution
 
 ## Architecture
 public/ : site et Desk, données catalogue, ressources graphiques. api/ : REST serveur, lib/ : validation, db/ : SQL. Vercel sert les pages statiques et exécute la fonction serverless.
+
+## Langues
+Le site est disponible en français (/) et anglais (/en.html). Passion Desk est disponible en français (/desk.html) et anglais (/desk-en.html). Les boutons FR/EN permettent de changer de langue. Le catalogue est traduit en anglais dans public/catalogue-en.js ; les chaînes dynamiques sont centralisées dans public/i18n.js et les scripts de réservation et gestion sont communs. Les identifiants d’activités, préférences et statuts envoyés à l’API gardent les mêmes valeurs dans les deux langues.
