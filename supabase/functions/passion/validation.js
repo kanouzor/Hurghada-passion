@@ -22,5 +22,7 @@ export function validate(input,staff=false){
  if(!statuses.includes(input.status))throw Error('Statut invalide.');
  for(const [id,d] of Object.entries(input.schedule||{})){if(!tours.includes(id)||!date(d)||d<arrival||d>departure)throw Error('Date d’activité invalide.');schedule[id]=d}
  const amount=input.amount;if(amount!==null&&(!Number.isFinite(amount)||amount<0||amount>1000000))throw Error('Montant invalide.');
- return {...result,schedule,status:input.status,amount,owner:text(input.owner,100)};
+ const direct=input.direct_cost_eur;
+ if(direct!==undefined&&direct!==null&&(typeof direct!=='number'||!Number.isFinite(direct)||direct<0||direct>1000000||Math.abs(Math.round(direct*100)-direct*100)>1e-5))throw Error('Coût direct invalide.');
+ return {...result,schedule,status:input.status,amount,owner:text(input.owner,100),...(direct===undefined?{}:{direct_cost_eur:direct})};
 }

@@ -1,4 +1,5 @@
 import {validate} from './validation.js';
+import {validateCommercial} from './commercial-validation.js';
 const url=Deno.env.get('SUPABASE_URL');
 const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 let secret;
@@ -38,6 +39,18 @@ Deno.serve(async req=>{
     if(!priceIds.has(b.tour_id)||!['person','group'].includes(b.unit)||!(b.amount===null||(typeof b.amount==='number'&&Number.isFinite(b.amount)&&b.amount>0&&b.amount<=100000&&Math.abs(Math.round(b.amount*100)-b.amount*100)<1e-7)))return json(400,{error:'Tarif invalide.'});
     const rows=await db('excursion_prices?tour_id=eq.'+b.tour_id+'&select=tour_id,amount,unit','PATCH',{amount:b.amount,unit:b.unit,updated_at:new Date().toISOString(),updated_by:role});
     return rows.length?json(200,{price:rows[0]}):json(404,{error:'Activité introuvable.'});
+  }
+  if(resource==='commercial'){
+    if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});
+    if(method==='GET'){
+      const [prices,costs,bookings]=await Promise.all([db('excursion_prices?select=tour_id,amount,unit&order=tour_id'),db('excursion_costs?select=*&order=tour_id'),db('travel_requests?select=id,status,amount,direct_cost_eur&status=in.(Confirmée,Terminée)&limit=1000')]);
+      return json(200,{prices,costs,bookings});
+    }
+    if(method==='PATCH'){
+      let b,clean;try{b=await bodyFor(req);clean=validateCommercial(b)}catch(e){return json(400,{error:e.message})}
+      const rows=await db('excursion_costs?tour_id=eq.'+b.tour_id,'PATCH',clean);
+      return rows.length?json(200,{cost:rows[0]}):json(404,{error:'Activité introuvable.'});
+    }
   }
   if(resource==='requests'){
     if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});

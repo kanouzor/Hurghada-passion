@@ -1,6 +1,7 @@
 /* Locale-specific display labels; request types, activity IDs and statuses remain canonical. */
 const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
 const EN = {
+ 'Coût direct invalide.':'Invalid direct cost.','Coût direct total (€)':'Total direct cost (€)',
  'Connexion interrompue · données affichées non actualisées':'Connection interrupted · displayed data may be out of date','Synchronisé à ':'Synced at ','Synchronisation…':'Synchronising…','Actualisation toutes les 60 secondes lorsque le Desk est ouvert.':'Refresh every 60 seconds while Desk is open.','nouvelle demande arrivée':'new request received','nouvelles demandes arrivées':'new requests received',
  'Sans paiement. Sans engagement. Nous confirmons les disponibilités ensemble.':'No payment. No commitment. We confirm availability together.',
  'Aperçu de démonstration : aucun envoi de données.':'Demo preview: no information will be sent.',
