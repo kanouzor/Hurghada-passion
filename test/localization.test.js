@@ -50,3 +50,23 @@ test('shared Desk script renders translated sample requests and calendar without
   assert.equal(b.el('pageTitle').textContent,lang==='en'?'Requests':'Demandes');
  }
 });
+test('Desk alert tracks newly arrived requests once, excludes initial/manual records and keeps data on errors', async()=>{
+ const b=makeBrowser('fr');b.run('desk.js');await new Promise(r=>setImmediate(r));
+ b.evaluate("live=true;authenticated=true;token='test';const first=seed();acceptSnapshot(first,true)");
+ assert.equal(b.evaluate('unseen.size'),0);
+ assert.equal(b.el('newAlert').hidden,true);
+ b.evaluate("const arriving={...first[0],id:'new-remote'};acceptSnapshot([...first,arriving])");
+ assert.equal(b.evaluate('unseen.size'),1);
+ assert.match(b.el('newAlert').textContent,/1 nouvelle demande arrivée/);
+ b.evaluate("acceptSnapshot([...first,arriving])");
+ assert.equal(b.evaluate('unseen.size'),1);
+ b.evaluate("known.add('new-manual');acceptSnapshot([...first,arriving,{...arriving,id:'new-manual'}])");
+ assert.equal(b.evaluate('unseen.size'),1);
+ b.evaluate("displaySync(true)");
+ assert.match(b.el('syncStatus').textContent,/Connexion interrompue/);
+ assert.equal(b.evaluate('data.length'),5);
+ b.el('newAlert').onclick();
+ assert.equal(b.evaluate('unseen.size'),0);
+ assert.equal(b.el('statusFilter').value,'Nouvelle');
+ assert.equal(b.el('newAlert').hidden,true);
+});

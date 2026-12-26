@@ -31,3 +31,15 @@ test('Field localisation: all strings, canonical trip IDs, persisted language an
   b.eval("renderGuests()");assert.match(b.el('guestList').innerHTML,/tel:\+20100000000/);
  }
 });
+test('field automatic sync skips price editing and guest dialogs, refreshes agenda while open',async()=>{
+ const b=makeField('ar');await new Promise(r=>setImmediate(r));
+ let calls=0;
+ b.context.fetch=async()=>{calls++;return {ok:true,json:async()=>({role:'field',requests:[]})}};
+ b.eval("token='test';role='field';currentTab='prices'");
+ await b.eval('syncField()');assert.equal(calls,0);
+ b.el('guestDialog').open=true;b.eval("currentTab='agenda'");
+ await b.eval('syncField()');assert.equal(calls,0);
+ b.el('guestDialog').open=false;
+ await b.eval('syncField()');assert.equal(calls,1);
+ assert.match(b.el('syncStatus').textContent,/آخر تحديث الساعة/);
+});

@@ -1,5 +1,5 @@
 // Egyptian Arabic: direct, everyday wording for mobile field operations.
-window.HP_FIELD_AR={
+window.HP_FIELD_AR={syncAt:'آخر تحديث الساعة',syncOffline:'الاتصال مقطوع · البيانات ممكن تكون قديمة',
  welcome:'أهلاً يا مينا!',gateCopy:'غيّر أسعار الرحلات وشوف بيانات الضيوف المهمة من موبايلك بكل سهولة.',
  accessCode:'كود الدخول بتاعك',signIn:'دخول',signOut:'خروج',fullDesk:'لوحة الإدارة الكاملة ←',connected:'متصل · البيانات محدثة',refresh:'تحديث',
  prices:'الأسعار',guests:'الضيوف',agenda:'الجدول',pricesTitle:'تعديل الأسعار',pricesHelp:'اكتب سعر البداية باليورو. لما تحفظ، السعر هيتنشر على الموقع بالفرنساوي والإنجليزي. لو السعر لسه مش محدد، سيب الخانة فاضية.',
