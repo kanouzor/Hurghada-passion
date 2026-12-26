@@ -1,6 +1,10 @@
 /* Locale-specific display labels; request types, activity IDs and statuses remain canonical. */
 const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
 const EN = {
+ 'Sans paiement. Sans engagement. Nous confirmons les disponibilités ensemble.':'No payment. No commitment. We confirm availability together.',
+ 'Aperçu de démonstration : aucun envoi de données.':'Demo preview: no information will be sent.',
+ 'Votre sélection':'Your selection','Tarifs de départ indicatifs : le prix total sera confirmé avec vous.':'Indicative starting prices: we will confirm the total with you.',
+ 'Recevoir ma proposition':'Request my proposal',
  'Dès ':'From ',' / groupe':' / group',' / pers.':' / person','Chambre : ':'Room: ','Chambre':'Room number','Téléphone requis.':'Phone number required.','Accès administrateur requis.':'Owner access required.',
  'Toutes':'All','expérience':'experience','expériences':'experiences','Visuel illustratif : ':'Illustrative image: ',
  'Sur demande':'On request','✓ Ajouté':'✓ Added','+ Ajouter':'+ Add',

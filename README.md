@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.1
+Passion Field en anglais, français et arabe égyptien (RTL), préférence mémorisée, planning des 7 prochains jours synchronisé avec les départs confirmés du Desk, contact WhatsApp avec brouillon manuel dans le Desk. Le panier conserve uniquement les identifiants des excursions durant la session, y compris au changement de langue. Le numéro de chambre est renseigné dans le Desk ou Field, non dans le formulaire public.
+
 ## Accès
 - / et /en.html : site voyageurs et catalogue partagé.
 - /desk.html et /desk-en.html : dossiers, planning, propositions, export (accès propriétaire).

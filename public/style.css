@@ -8,3 +8,11 @@
 .lang-switch:hover{background:#e8e6db;color:var(--ink)}
 @media(max-width:640px){.nav-actions{gap:7px}.nav-actions .lang-switch{min-height:34px;min-width:31px;padding:4px 5px}.nav-actions .btn{gap:5px}.nav .brand{flex-shrink:0}}
 @media(max-width:350px){.nav{padding-inline:13px;gap:6px}.nav .brand{gap:5px;font-size:11px}.nav .brandmark{width:30px;height:30px}.nav-actions .btn{padding-inline:6px;min-height:36px}}
+/* Clear booking status and a readable quote summary, without an invented total. */
+.booking-note{background:#edf3e9;color:#3e6249;padding:12px 14px;border:1px solid #d5e0d1;border-radius:8px;font-size:13px;font-weight:650;line-height:1.45}
+.privacy-hint{margin-top:-6px;font-size:12px}
+.summary-tours{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}
+.summary-tours li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #d9e4da;padding:5px 0}
+.summary-tours li b{font-size:12px;text-align:right;flex-shrink:0}
+.summary-stay{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:9px 0}
+.summary small{font-size:12px;line-height:1.5;font-weight:400}
