@@ -22,3 +22,34 @@ create table if not exists public.travel_requests (
 alter table public.travel_requests enable row level security;
 revoke all on public.travel_requests from anon, authenticated;
 grant select,insert,update on public.travel_requests to service_role;
+
+-- V2: private field operations, published excursion prices and independent access roles.
+alter table public.travel_requests add column if not exists hotel_room text not null default '' check (char_length(hotel_room)<=30);
+create table if not exists public.excursion_prices (
+ tour_id text primary key check(tour_id in ('orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee')),
+ amount numeric(10,2) check(amount is null or (amount>0 and amount<=100000)),
+ unit text not null default 'person' check(unit in ('person','group')),
+ updated_at timestamptz not null default now(),
+ updated_by text not null default ''
+);
+insert into public.excursion_prices(tour_id,unit) values
+ ('orange','person'),('dolphin','person'),('safari','person'),('louxor','person'),('caire','person'),
+ ('prive','group'),('mahmya','person'),('giftun','person'),('abu','person'),('ozirea','person'),('speedboat','group'),
+ ('quad','person'),('buggy','group'),('montgolfiere','person'),('arrivee','group')
+ on conflict(tour_id) do nothing;
+create table if not exists public.team_access (
+ role text primary key check(role in ('owner','field')),
+ token_hash text not null unique check(token_hash ~ '^[0-9a-f]{64}$'),
+ enabled boolean not null default true
+);
+create table if not exists public.hp_settings (
+ id integer primary key check(id=1),
+ accepting_requests boolean not null default false
+);
+insert into public.hp_settings(id) values(1) on conflict(id) do nothing;
+alter table public.excursion_prices enable row level security;
+alter table public.team_access enable row level security;
+alter table public.hp_settings enable row level security;
+revoke all on public.excursion_prices, public.team_access, public.hp_settings from anon, authenticated;
+grant select,update on public.excursion_prices, public.hp_settings to service_role;
+grant select on public.team_access to service_role;

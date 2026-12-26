@@ -1,0 +1,54 @@
+import {validate} from './validation.js';
+const url=Deno.env.get('SUPABASE_URL');
+const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+let secret;
+try{secret=JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')||'{}').default}catch{}
+const dbKey=secret||legacy;
+const baseHeaders={apikey:dbKey,'Content-Type':'application/json',...(secret?{}:{Authorization:'Bearer '+legacy})};
+const priceIds=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee']);
+const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const fieldSelect='id,name,phone,hotel,hotel_room,arrival,departure,adults,children,tours,schedule,status';
+function json(status,body){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
+async function db(path,method='GET',body){const r=await fetch(url+'/rest/v1/'+path,{method,headers:{...baseHeaders,Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!r.ok){console.error('Database operation status '+r.status);throw Error('Database operation failed.')}return await r.json()}
+async function roleFor(req){const token=req.headers.get('x-hp-access')||'';if(!/^[A-Za-z0-9_-]{24,64}$/.test(token))return null;const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');const rows=await db('team_access?select=role&enabled=eq.true&token_hash=eq.'+hash+'&limit=1');return rows[0]?.role||null}
+async function bodyFor(req){if(!(req.headers.get('content-type')||'').includes('application/json'))throw Error('Format JSON requis.');let raw=await req.text();if(raw.length>16000)throw Error('Données invalides.');return JSON.parse(raw)}
+const getSettings=async()=>((await db('hp_settings?id=eq.1&select=accepting_requests'))[0]||{accepting_requests:false});
+const limit=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+Deno.serve(async req=>{
+ try{
+  if(!url||!dbKey)return json(503,{error:'Base partagée non configurée.'});
+  const resource=new URL(req.url).searchParams.get('resource'),method=req.method;
+  if(resource==='prices'&&method==='GET')return json(200,{prices:await db('excursion_prices?select=tour_id,amount,unit&order=tour_id')});
+  if(resource==='requests'&&method==='GET'&&!req.headers.get('x-hp-access'))return json(200,{configured:true,...await getSettings()});
+  if(resource==='requests'&&method==='POST'){
+    if(!(await getSettings()).accepting_requests)return json(403,{error:'Les demandes publiques ne sont pas encore ouvertes.'});
+    let clean;try{clean=validate(await bodyFor(req),false)}catch(e){return json(400,{error:e.message})}
+    let rows=await db('travel_requests','POST',clean);return json(201,{id:rows[0].id});
+  }
+  const role=await roleFor(req);if(!role)return json(401,{error:'Code d’accès incorrect.'});
+  if(resource==='field'&&method==='GET')return json(200,{role,requests:await db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000')});
+  if(resource==='field'&&method==='PATCH'){
+    let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
+    if(!uuid.test(b.id||''))return json(400,{error:'Référence invalide.'});
+    const rows=await db('travel_requests?id=eq.'+b.id+'&select='+fieldSelect,'PATCH',{hotel:limit(b.hotel,160),hotel_room:limit(b.hotel_room,30),phone:limit(b.phone,40)});
+    return rows.length?json(200,{request:rows[0]}):json(404,{error:'Dossier introuvable.'});
+  }
+  if(resource==='prices'&&method==='PATCH'){
+    let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
+    if(!priceIds.has(b.tour_id)||!['person','group'].includes(b.unit)||!(b.amount===null||(typeof b.amount==='number'&&Number.isFinite(b.amount)&&b.amount>0&&b.amount<=100000&&Math.abs(Math.round(b.amount*100)-b.amount*100)<1e-7)))return json(400,{error:'Tarif invalide.'});
+    const rows=await db('excursion_prices?tour_id=eq.'+b.tour_id+'&select=tour_id,amount,unit','PATCH',{amount:b.amount,unit:b.unit,updated_at:new Date().toISOString(),updated_by:role});
+    return rows.length?json(200,{price:rows[0]}):json(404,{error:'Activité introuvable.'});
+  }
+  if(resource==='requests'){
+    if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});
+    if(method==='GET')return json(200,{requests:await db('travel_requests?select=*&order=created_at.desc&limit=1000')});
+    if(method==='PUT'||method==='PATCH'){
+      let b,clean;try{b=await bodyFor(req);clean=validate(b,true)}catch(e){return json(400,{error:e.message})}
+      if(method==='PATCH'&&!uuid.test(b.id||''))return json(400,{error:'Référence invalide.'});
+      const rows=await db('travel_requests'+(method==='PATCH'?'?id=eq.'+b.id:''),method==='PATCH'?'PATCH':'POST',clean);
+      return rows.length?json(method==='PATCH'?200:201,{id:rows[0].id}):json(404,{error:'Dossier introuvable.'});
+    }
+  }
+  return json(405,{error:'Méthode non autorisée.'});
+ }catch(e){console.error('Passion API error:',e?.name);return json(500,{error:'Service indisponible. Réessayez.'})}
+});

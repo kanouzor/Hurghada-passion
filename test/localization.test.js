@@ -8,7 +8,7 @@ function makeBrowser(lang){
   function el(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,open:false,children:[],dataset:{},style:{},classList:{toggle(){}},addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return el('dialog-shell')}});return nodes.get(id)}
   el('requestForm').arrival=el('arrival');el('requestForm').departure=el('departure');
   const document={documentElement:{lang},getElementById:el,querySelectorAll:()=>[],addEventListener(){},body:el('body')};
-  const context=vm.createContext({document,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},console});
+  const context=vm.createContext({document,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},console});
   const run=f=>vm.runInContext(code(f),context);
   run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');
   return {context,run,el,evaluate:src=>vm.runInContext(src,context)};

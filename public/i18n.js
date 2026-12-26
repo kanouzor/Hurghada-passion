@@ -1,6 +1,7 @@
 /* Locale-specific display labels; request types, activity IDs and statuses remain canonical. */
 const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
 const EN = {
+ 'Dès ':'From ',' / groupe':' / group',' / pers.':' / person','Chambre : ':'Room: ','Chambre':'Room number','Téléphone requis.':'Phone number required.','Accès administrateur requis.':'Owner access required.',
  'Toutes':'All','expérience':'experience','expériences':'experiences','Visuel illustratif : ':'Illustrative image: ',
  'Sur demande':'On request','✓ Ajouté':'✓ Added','+ Ajouter':'+ Add',
  'Aucune excursion trouvée. Essayez un autre mot-clé.':'No excursions found. Try another search.',
