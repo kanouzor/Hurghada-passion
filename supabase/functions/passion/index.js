@@ -1,6 +1,7 @@
 import {validate} from './validation.js';
 import {validateCommercial} from './commercial-validation.js';
 import {validateDraft} from './marketing.js';
+import {identify,offerState,validateOffer,validateReview} from './offer-validation.js';
 import {proposalToken,createToken,hashToken,snapshot,expiryDate} from './proposal.js';
 const url=Deno.env.get('SUPABASE_URL');
 const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -36,6 +37,27 @@ Deno.serve(async req=>{
     return rows.length?json(200,{proposal:rows[0].payload,expires_at:rows[0].expires_at}):json(404,{error:'Lien indisponible.'});
   }
   const role=await roleFor(req);if(!role)return json(401,{error:'Code d’accès incorrect.'});
+  if(resource==='offers'){
+    const priceFields='tour_id,amount,unit';
+    if(method==='GET'){
+      const [prices,checks,settings]=await Promise.all([db('excursion_prices?select='+priceFields+'&order=tour_id'),db('excursion_checks?select=*&order=tour_id'),getSettings()]);
+      return json(200,{role,accepting_requests:settings.accepting_requests,offers:checks.map(check=>{const price=prices.find(p=>p.tour_id===check.tour_id);return {...check,price,state:offerState(check,price)}})});
+    }
+    if(method==='PATCH'||method==='PUT'){
+      // Owner approval is a separate, owner-only operation.
+      if(method==='PUT'&&role!=='owner')return json(403,{error:'forbidden'});
+      let b,id;try{b=await bodyFor(req);id=identify(b)}catch(e){return json(400,{error:'invalid_reference'})}
+      const [checks,prices]=await Promise.all([db('excursion_checks?tour_id=eq.'+id+'&limit=1'),db('excursion_prices?select='+priceFields+'&tour_id=eq.'+id+'&limit=1')]);
+      if(!checks.length||!prices.length)return json(404,{error:'not_found'});
+      const check=checks[0],price=prices[0];if(check.revision!==b.revision)return json(409,{error:'conflict'});
+      let clean;try{clean=method==='PATCH'?validateOffer(b,price,role):validateReview(b,check,price,role)}catch(e){return json(e.message==='conflict'||e.message==='price_changed'?409:400,{error:e.message})}
+      const rows=await db('excursion_checks?tour_id=eq.'+id+'&revision=eq.'+b.revision,'PATCH',clean);
+      if(!rows.length)return json(409,{error:'conflict'});
+      const finalPrice=(await db('excursion_prices?select='+priceFields+'&tour_id=eq.'+id+'&limit=1'))[0]||price;
+      return json(200,{offer:{...rows[0],price:finalPrice,state:offerState(rows[0],finalPrice)}});
+    }
+    return json(405,{error:'invalid_method'});
+  }
   if(resource==='field'&&method==='GET')return json(200,{role,requests:await db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000')});
   if(resource==='field'&&method==='PATCH'){
     let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}

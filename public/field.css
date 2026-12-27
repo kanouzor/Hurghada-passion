@@ -22,3 +22,5 @@
 .field-online.offline,.field-online.offline span{color:#a73525}
 
 .field-body{background:var(--hp-ivory)}.field-tabs{background:#e2ede6}.field-head .brand{font-family:var(--serif)}.field-head .lang-switch,.field-language select,.field-intro .btn{min-height:44px}
+
+.field-offer-link{margin-bottom:6px;width:100%;min-height:44px}

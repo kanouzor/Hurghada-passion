@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.7
+Préparation commerciale privée /offers.html?lang=fr (EN et arabe égyptien). Mina confirme l’offre terrain avec disponibilité, jours/durée, inclusions/transport, conditions, et vérifie le prix actuel (ou sur demande). Florian relit et valide, ou renvoie une correction. Le moindre changement de fiche annule la validation et un prix différent demande une reconfirmation sans empêcher les changements rapides du prix public de démonstration. La validation ne publie aucune fiche et ne permet pas l’ouverture des réservations ; les indisponibilités sont signalées à l’équipe, pas masquées automatiquement du catalogue de démonstration. Les 15 activités tarifables ont chacune une fiche initiale non vérifiée. Aucune donnée client n’est incluse dans cette API. RLS et droits privés, contrôle du rôle côté serveur, version de fiche pour éviter les écrasements concurrents. Le Desk propose le rappel des points restant à valider avant le lancement.
+
 ## V2.6
 Identité Hurghada Passion validée (direction B : soleil, voilier, mer) : logo principal et icône issus des fichiers approuvés, versions optimisées pour le web, favicon et icônes PWA 192/512. Palette et typographies de la charte v1.0 (Playfair Display, Inter et Noto Sans Arabic), hébergées localement avec leurs licences. Même identité sur site FR/EN, Desk, Field FR/EN/AR, propositions privées et Studio marketing. Les fonctions métier et les règles de réservation restent inchangées.
 

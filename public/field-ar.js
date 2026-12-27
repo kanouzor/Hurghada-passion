@@ -9,3 +9,5 @@ window.HP_FIELD_AR={syncAt:'آخر تحديث الساعة',syncOffline:'الا�
  adults:'كبار',children:'أطفال',hello:'أهلاً يا مينا!',ownerHello:'أهلاً يا فلوريان!',loading:'جاري الدخول…',invalidPrice:'اكتب مبلغ أكبر من صفر أو سيب الخانة فاضية.',noPublic:'مفيش سعر منشور',confirmed:'مؤكد',new:'جديد',proposal:'العرض اتبعت',completed:'تمت',cancelled:'ملغي',
  codePlaceholder:'اكتب كود الدخول الخاص بيك',priceUnit:'وحدة السعر',close:'إغلاق',agendaTitle:'الرحلات المؤكدة الجاية',agendaHelp:'الجدول بيتحدّث من لوحة الإدارة. بيعرض الرحلات المؤكدة اللي اتحدد لها يوم، لمدة 7 أيام.',noAgenda:'مفيش رحلات مؤكدة ومتحدد لها يوم في الـ7 أيام الجاية.',today:'النهارده',tomorrow:'بكرة',guestCount:'ضيوف',refreshFailed:'تعذّر تحديث البيانات. جرّب تاني.',language:'اللغة'
 };
+
+window.HP_FIELD_AR.offersLink='راجع الرحلات ↗';
