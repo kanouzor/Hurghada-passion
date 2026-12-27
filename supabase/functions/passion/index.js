@@ -58,7 +58,14 @@ Deno.serve(async req=>{
     }
     return json(405,{error:'invalid_method'});
   }
-  if(resource==='field'&&method==='GET')return json(200,{role,requests:await db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000')});
+  if(resource==='field'&&method==='GET'){
+    // Only public competitor facts are shared with field staff. Never select supplier costs or owner notes.
+    const [requests,benchmarks]=await Promise.all([
+      db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000'),
+      db('excursion_costs?select=tour_id,benchmark_eur,benchmark_unit,benchmark_name,benchmark_url,benchmark_date&benchmark_eur=not.is.null&order=tour_id').catch(()=>[])
+    ]);
+    return json(200,{role,requests,benchmarks});
+  }
   if(resource==='field'&&method==='PATCH'){
     let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
     if(!uuid.test(b.id||''))return json(400,{error:'Référence invalide.'});

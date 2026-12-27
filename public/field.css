@@ -24,3 +24,5 @@
 .field-body{background:var(--hp-ivory)}.field-tabs{background:#e2ede6}.field-head .brand{font-family:var(--serif)}.field-head .lang-switch,.field-language select,.field-intro .btn{min-height:44px}
 
 .field-offer-link{margin-bottom:6px;width:100%;min-height:44px}
+
+.price-benchmark{display:grid;gap:3px;margin-top:10px;padding:9px 10px;background:#f8f5e9;border-radius:6px;color:#4f5c50;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.price-benchmark strong{color:#15373a;font-size:13px}.price-benchmark a{text-decoration:underline;text-underline-offset:2px}.price-benchmark small{font-size:11px;color:#617166}

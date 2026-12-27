@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.8
+Mise à jour des références concurrentes Hurghada Dream (catalogue et fiches détaillées, 27 décembre 2026) : 13 prix de départ, sources par offre, unités, promotions et conditions de comparaison. Giftun générique et bateau privatisé restent sans équivalence stricte vérifiée. Ces repères datés s’affichent directement sur les cartes de prix de Field en FR/EN/AR. Seules les références publiques (montant, unité, nom de formule, lien, date) sont retenues dans la réponse terrain authentifiée ; ni coûts fournisseurs ni notes commerciales internes. Aucun tarif de Hurghada Passion modifié automatiquement, aucune ouverture des réservations.
+
 ## V2.7
 Préparation commerciale privée /offers.html?lang=fr (EN et arabe égyptien). Mina confirme l’offre terrain avec disponibilité, jours/durée, inclusions/transport, conditions, et vérifie le prix actuel (ou sur demande). Florian relit et valide, ou renvoie une correction. Le moindre changement de fiche annule la validation et un prix différent demande une reconfirmation sans empêcher les changements rapides du prix public de démonstration. La validation ne publie aucune fiche et ne permet pas l’ouverture des réservations ; les indisponibilités sont signalées à l’équipe, pas masquées automatiquement du catalogue de démonstration. Les 15 activités tarifables ont chacune une fiche initiale non vérifiée. Aucune donnée client n’est incluse dans cette API. RLS et droits privés, contrôle du rôle côté serveur, version de fiche pour éviter les écrasements concurrents. Le Desk propose le rappel des points restant à valider avant le lancement.
 
