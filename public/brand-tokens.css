@@ -1,0 +1,38 @@
+/* Hurghada Passion - Charte graphique v1.0 (27/12/2026)
+ * Fonts: Playfair Display, Inter, Noto Sans Arabic - load locally or from your chosen source.
+ * Do not use turquoise as a background for small light text.
+ */
+:root {
+  --hp-petrol: #15373A;
+  --hp-turquoise: #44998C;
+  --hp-sand: #C89B5C;
+  --hp-ivory: #FBF8F1;
+  --hp-ink: #223B3B;
+  --hp-muted: #526665;
+  --hp-white: #FFFFFF;
+  --hp-border: #DCDCD2;
+  --hp-success: #246B4F;
+  --hp-alert: #AB412E;
+  --hp-warning: #805327;
+  --hp-font-display: "Playfair Display", Georgia, serif;
+  --hp-font-ui: "Inter", system-ui, sans-serif;
+  --hp-font-arabic: "Noto Sans Arabic", Tahoma, sans-serif;
+  --hp-radius-card: 12px;
+  --hp-radius-button: 8px;
+  --hp-touch-min: 44px;
+  --hp-body-size: 16px;
+  --hp-space-1: 4px;
+  --hp-space-2: 8px;
+  --hp-space-3: 12px;
+  --hp-space-4: 16px;
+  --hp-space-6: 24px;
+  --hp-space-8: 32px;
+}
+:lang(ar) { font-family: var(--hp-font-arabic); }
+
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-regular.woff2') format('woff2');font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-bold.woff2') format('woff2');font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('/assets/fonts/playfair-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('/assets/fonts/playfair-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Sans Arabic';src:url('/assets/fonts/noto-arabic-regular.woff2') format('woff2');font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:'Noto Sans Arabic';src:url('/assets/fonts/noto-arabic-bold.woff2') format('woff2');font-style:normal;font-weight:600 900;font-display:swap}

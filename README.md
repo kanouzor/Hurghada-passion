@@ -1,6 +1,11 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.6
+Identité Hurghada Passion validée (direction B : soleil, voilier, mer) : logo principal et icône issus des fichiers approuvés, versions optimisées pour le web, favicon et icônes PWA 192/512. Palette et typographies de la charte v1.0 (Playfair Display, Inter et Noto Sans Arabic), hébergées localement avec leurs licences. Même identité sur site FR/EN, Desk, Field FR/EN/AR, propositions privées et Studio marketing. Les fonctions métier et les règles de réservation restent inchangées.
+
+Guides de voyage : /guides/index.html et /guides/en.html, deux articles originaux en français et anglais sur la préparation snorkeling et l’organisation d’une semaine. Navigation, liens éditoriaux vers le catalogue, métadonnées et sitemap pour le domaine de démonstration. Ajuster le domaine canonique et le sitemap au futur domaine définitif. Aucun lien affilié, compte Amazon, paiement, suivi publicitaire ou publication Meta ajouté. Les visuels demeurent des illustrations signalées. Les guides sont publics, mais la V2 reste un aperçu et les réservations ne sont pas ouvertes.
+
 ## V2.5
 Studio marketing /marketing.html, réservé au propriétaire. Sept brouillons de relance sauvegardés dans la base, modèles éditables FR/EN pour post Instagram, Facebook, story et reel. C’est une bibliothèque locale, pas une API IA payante ; copier le contenu, choisir une date indicative, marquer manuellement prêt/publié/archivé. Aucun compte Meta connecté et aucune publication automatique. Vérifier les droits des visuels et ne pas montrer de données de clients. Facturation prévue par Mina ou une structure égyptienne à identifier ; comptes sociaux déjà existants, liens et accès à recueillir. /preview.html et /preview-en.html expliquent la démonstration et la confidentialité de l’essai, pas une politique légale finale. L’envoi public reste fermé tant que l’opérateur, les conditions, la confidentialité et les accès ne sont pas validés.
 

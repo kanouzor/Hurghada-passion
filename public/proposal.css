@@ -3,3 +3,5 @@
 @media print{.proposal-head,#print,.proposal-hero-img{display:none!important}.proposal-body{background:white;color:#193832}.proposal-wrap{width:auto;padding:0}.proposal-hero{display:block;background:white;color:#193832;border:1px solid #ddd;margin:0}.proposal-hero-text{padding:15px}.proposal-hero h1,.proposal-hero p,.proposal-hero .eyebrow,.proposal-facts small{color:#193832}.proposal-grid{display:block}.proposal-summary,.proposal-trip,.proposal-note{break-inside:avoid;position:static;margin:9px 0}.proposal-trip img{height:85px}.proposal-trip{min-height:85px}.proposal-summary{padding:15px}.proposal-summary h2{font-size:30px}.proposal-bottom{padding:10px 0}}
 
 .proposal-demo{padding:10px 14px;background:#fff2d6;color:#80501f;border:1px solid #e8c788;border-radius:8px;margin:18px 0 -12px;font-size:13px;font-weight:700}
+
+.proposal-body{background:var(--hp-ivory)}
