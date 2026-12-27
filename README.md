@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.5
+Studio marketing /marketing.html, réservé au propriétaire. Sept brouillons de relance sauvegardés dans la base, modèles éditables FR/EN pour post Instagram, Facebook, story et reel. C’est une bibliothèque locale, pas une API IA payante ; copier le contenu, choisir une date indicative, marquer manuellement prêt/publié/archivé. Aucun compte Meta connecté et aucune publication automatique. Vérifier les droits des visuels et ne pas montrer de données de clients. Facturation prévue par Mina ou une structure égyptienne à identifier ; comptes sociaux déjà existants, liens et accès à recueillir. /preview.html et /preview-en.html expliquent la démonstration et la confidentialité de l’essai, pas une politique légale finale. L’envoi public reste fermé tant que l’opérateur, les conditions, la confidentialité et les accès ne sont pas validés.
+
 ## V2.4
 Propositions client : à partir d’un dossier enregistré avec total positif, le Desk génère un lien privé en français ou anglais, lecture seule et impression PDF. Jeton aléatoire de 256 bits dans le fragment URL (seul le hash est stocké), 14 jours, révocable, remplacé par une nouvelle génération ; le prix/programme/dates/voyageurs modifiés ou une annulation révoquent le lien. Le contenu n’inclut pas les coordonnées, le nom, l’hôtel, la chambre, les coûts ou les notes internes ; le message destiné au voyageur est distinct et doit éviter les informations personnelles. Le lien peut être copié ou ouvert en brouillon WhatsApp. Le client répond à la conversation, sans paiement ni acceptation automatique. /proposal.html?demo=1 est une maquette fictive clairement identifiée, sans accès à la base. L’envoi public de demandes reste fermé.
 

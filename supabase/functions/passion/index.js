@@ -1,5 +1,6 @@
 import {validate} from './validation.js';
 import {validateCommercial} from './commercial-validation.js';
+import {validateDraft} from './marketing.js';
 import {proposalToken,createToken,hashToken,snapshot,expiryDate} from './proposal.js';
 const url=Deno.env.get('SUPABASE_URL');
 const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -63,6 +64,17 @@ Deno.serve(async req=>{
     if(method==='PATCH'){
       if(b.action==='status'){const rows=await db('proposal_links?select=created_at,expires_at,revoked&request_id=eq.'+b.request_id+'&limit=1');return json(200,{active:!!(rows.length&&!rows[0].revoked&&Date.parse(rows[0].expires_at)>Date.now()),expires_at:rows[0]?.expires_at||null})}
       if(b.action==='revoke'){await db('proposal_links?request_id=eq.'+b.request_id,'PATCH',{revoked:true});return json(200,{active:false})}
+    }
+    return json(405,{error:'Méthode non autorisée.'});
+  }
+  if(resource==='marketing'){
+    if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});
+    if(method==='GET')return json(200,{drafts:await db('marketing_drafts?select=*&order=planned_date.asc.nullslast,updated_at.desc&limit=500')});
+    if(method==='PUT'||method==='PATCH'){
+      let b,clean;try{b=await bodyFor(req);clean=validateDraft(b)}catch(e){return json(400,{error:e.message})}
+      if(method==='PATCH'&&!uuid.test(b.id||''))return json(400,{error:'Référence invalide.'});
+      const rows=await db('marketing_drafts'+(method==='PATCH'?'?id=eq.'+b.id:''),method==='PATCH'?'PATCH':'POST',clean);
+      return rows.length?json(method==='PUT'?201:200,{draft:rows[0]}):json(404,{error:'Brouillon introuvable.'});
     }
     return json(405,{error:'Méthode non autorisée.'});
   }

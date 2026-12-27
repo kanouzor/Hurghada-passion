@@ -1,0 +1,34 @@
+import {topics,platforms,buildDraft} from './marketing-templates.js';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statuses={draft:'Brouillon',ready:'Prêt à publier',published:'Publié manuellement',archived:'Archivé'};
+const sessionKey='hp-field-access',form=$('draftForm');let token='',drafts=[],editing=null,busy=false;
+$('theme').innerHTML=topics.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.fr.title)+'</option>').join('');
+function note(msg,error=false){$('statusLine').textContent=msg;$('statusLine').classList.toggle('problem',error)}
+function editNote(msg,error=false){$('editStatus').textContent=msg;$('editStatus').classList.toggle('problem',error)}
+async function api(method='GET',body){const r=await fetch('/api/marketing',{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},cache:'no-store',...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(j.error||'Service indisponible.');return j}
+async function refresh(){const access=token;const result=await api();if(access!==token)return;drafts=result.drafts;render();note('Brouillons synchronisés. Aucun contenu envoyé aux réseaux.')}
+async function login(code){token=String(code).trim();try{await refresh();sessionStorage.setItem(sessionKey,token);$('gate').hidden=true;$('app').hidden=false;$('logout').hidden=false;$('loginError').textContent=''}catch(e){token='';$('loginError').textContent=e.message}}
+$('login').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;await login(new FormData(e.target).get('token'));e.target.reset();button.disabled=false};
+$('logout').onclick=()=>{token='';drafts=[];editing=null;sessionStorage.removeItem(sessionKey);$('gate').hidden=false;$('app').hidden=true;$('logout').hidden=true;$('draftList').replaceChildren();$('metrics').replaceChildren();if($('edit').open)$('edit').close()};
+$('refresh').onclick=async()=>{if(busy)return;busy=true;$('refresh').disabled=true;try{await refresh()}catch(e){note(e.message,true)}finally{busy=false;$('refresh').disabled=false}};
+const metric=(label,value)=>'<div class="stat"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></div>';
+function render(){
+ $('metrics').innerHTML=metric('Brouillons',drafts.filter(d=>d.status==='draft').length)+metric('Prêts à publier',drafts.filter(d=>d.status==='ready').length)+metric('Publiés manuellement',drafts.filter(d=>d.status==='published').length);
+ const q=$('search').value.toLowerCase(),platform=$('filterPlatform').value,status=$('filterStatus').value;
+ const found=drafts.filter(d=>(!platform||platform===d.platform)&&(status?status===d.status:d.status!=='archived')&&[d.title,d.caption,platforms[d.platform]].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.planned_date||'9999').localeCompare(b.planned_date||'9999')||String(b.updated_at).localeCompare(String(a.updated_at)));
+ $('draftList').innerHTML=found.length?found.map(d=>'<article class="draft-card"><div><div class="draft-meta"><span class="draft-badge '+esc(d.status)+'">'+esc(statuses[d.status])+'</span><span>'+esc(platforms[d.platform])+' · '+esc(d.language.toUpperCase())+'</span><span>'+esc(d.planned_date?'Prévu le '+new Date(d.planned_date+'T12:00:00').toLocaleDateString('fr-FR'):'Date à définir')+'</span></div><h3>'+esc(d.title)+'</h3><p>'+esc(d.caption)+'</p></div><div class="draft-actions"><button class="btn outline" data-edit="'+esc(d.id)+'">Modifier</button><button class="btn outline" data-copy="'+esc(d.id)+'">Copier le texte</button></div></article>').join(''):'<p>Aucun contenu. Préparez une idée de lancement ou créez un brouillon.</p>';
+}
+$('search').oninput=$('filterPlatform').onchange=$('filterStatus').onchange=render;
+const fields=['title','platform','language','caption','visual_brief','planned_date','status'];
+function open(d){editing=d?d.id:null;const draft=d||buildDraft('relance','facebook','fr');$('editTitle').textContent=d?'Modifier le contenu':'Préparer un contenu';$('theme').value=topics.some(t=>t.id===draft.theme)?draft.theme:'relance';for(const key of fields)form.elements[key].value=draft[key]??'';editNote('');$('edit').showModal()}
+$('newDraft').onclick=()=>open(null);
+$('generate').onclick=()=>{const template=buildDraft($('theme').value,form.elements.platform.value,form.elements.language.value);for(const field of ['title','caption','visual_brief'])form.elements[field].value=template[field];editNote('Texte préparé. Relis et adapte avant publication.')}
+async function copyText(value,isEdit=false){const say=isEdit?editNote:note;try{await navigator.clipboard.writeText(value);say('Texte copié.')}catch{say('Copie automatique indisponible. Sélectionne le texte pour le copier manuellement.',true);if(isEdit){form.elements.caption.focus();form.elements.caption.select()}}}
+$('draftList').onclick=async e=>{const edit=e.target.closest('[data-edit]'),copy=e.target.closest('[data-copy]');if(edit)open(drafts.find(d=>d.id===edit.dataset.edit));if(copy){const d=drafts.find(v=>v.id===copy.dataset.copy);if(d)await copyText(d.caption)}};
+$('copyCaption').onclick=()=>copyText(form.elements.caption.value,true);
+$('copyBrief').onclick=async()=>{try{await navigator.clipboard.writeText(form.elements.visual_brief.value);editNote('Brief copié.')}catch{form.elements.visual_brief.focus();form.elements.visual_brief.select();editNote('Sélectionne le brief pour le copier.')}};
+$('close').onclick=$('cancel').onclick=()=>$('edit').close();
+form.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const button=form.querySelector('button[type=submit]');button.disabled=true;const b=Object.fromEntries(new FormData(form));b.theme=$('theme').value;b.planned_date=b.planned_date||null;if(editing)b.id=editing;try{const result=await api(editing?'PATCH':'PUT',b);drafts=[...drafts.filter(v=>v.id!==result.draft.id),result.draft];$('edit').close();render();note('Brouillon enregistré. Rien n’a été publié automatiquement.')}catch(err){editNote(err.message,true)}finally{busy=false;button.disabled=false}};
+$('starterWeek').onclick=async()=>{if(busy)return;busy=true;$('starterWeek').disabled=true;let done=0;try{for(const t of topics){if(drafts.some(d=>d.theme===t.id&&d.language==='fr'&&d.status!=='archived'))continue;const result=await api('PUT',buildDraft(t.id,t.platform,'fr'));drafts.push(result.draft);done++}render();note(done?done+' brouillon(s) de lancement ajouté(s), dates à définir.':'Les sept thèmes sont déjà préparés.')}catch(err){render();note('Préparation interrompue : '+done+' contenu(s) enregistré(s). '+err.message,true)}finally{busy=false;$('starterWeek').disabled=false}};
+const saved=sessionStorage.getItem(sessionKey);if(saved)login(saved);
