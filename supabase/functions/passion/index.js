@@ -1,5 +1,6 @@
 import {validate} from './validation.js';
 import {validateCommercial} from './commercial-validation.js';
+import {proposalToken,createToken,hashToken,snapshot,expiryDate} from './proposal.js';
 const url=Deno.env.get('SUPABASE_URL');
 const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 let secret;
@@ -10,7 +11,7 @@ const priceIds=new Set(['orange','dolphin','safari','louxor','caire','prive','ma
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const fieldSelect='id,name,phone,hotel,hotel_room,arrival,departure,adults,children,tours,schedule,status';
 function json(status,body){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
-async function db(path,method='GET',body){const r=await fetch(url+'/rest/v1/'+path,{method,headers:{...baseHeaders,Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!r.ok){console.error('Database operation status '+r.status);throw Error('Database operation failed.')}return await r.json()}
+async function db(path,method='GET',body,prefer='return=representation'){const r=await fetch(url+'/rest/v1/'+path,{method,headers:{...baseHeaders,Prefer:prefer},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!r.ok){console.error('Database operation status '+r.status);throw Error('Database operation failed.')}return await r.json()}
 async function roleFor(req){const token=req.headers.get('x-hp-access')||'';if(!/^[A-Za-z0-9_-]{24,64}$/.test(token))return null;const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');const rows=await db('team_access?select=role&enabled=eq.true&token_hash=eq.'+hash+'&limit=1');return rows[0]?.role||null}
 async function bodyFor(req){if(!(req.headers.get('content-type')||'').includes('application/json'))throw Error('Format JSON requis.');let raw=await req.text();if(raw.length>16000)throw Error('Données invalides.');return JSON.parse(raw)}
 const getSettings=async()=>((await db('hp_settings?id=eq.1&select=accepting_requests'))[0]||{accepting_requests:false});
@@ -26,6 +27,13 @@ Deno.serve(async req=>{
     let clean;try{clean=validate(await bodyFor(req),false)}catch(e){return json(400,{error:e.message})}
     let rows=await db('travel_requests','POST',clean);return json(201,{id:rows[0].id});
   }
+  if(resource==='proposal'&&method==='POST'){
+    let b;try{b=await bodyFor(req)}catch{return json(404,{error:'Lien indisponible.'})}
+    if(!proposalToken(b.token))return json(404,{error:'Lien indisponible.'});
+    const hash=await hashToken(b.token),now=encodeURIComponent(new Date().toISOString());
+    const rows=await db('proposal_links?select=payload,expires_at&token_hash=eq.'+hash+'&revoked=is.false&expires_at=gt.'+now+'&limit=1');
+    return rows.length?json(200,{proposal:rows[0].payload,expires_at:rows[0].expires_at}):json(404,{error:'Lien indisponible.'});
+  }
   const role=await roleFor(req);if(!role)return json(401,{error:'Code d’accès incorrect.'});
   if(resource==='field'&&method==='GET')return json(200,{role,requests:await db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000')});
   if(resource==='field'&&method==='PATCH'){
@@ -39,6 +47,24 @@ Deno.serve(async req=>{
     if(!priceIds.has(b.tour_id)||!['person','group'].includes(b.unit)||!(b.amount===null||(typeof b.amount==='number'&&Number.isFinite(b.amount)&&b.amount>0&&b.amount<=100000&&Math.abs(Math.round(b.amount*100)-b.amount*100)<1e-7)))return json(400,{error:'Tarif invalide.'});
     const rows=await db('excursion_prices?tour_id=eq.'+b.tour_id+'&select=tour_id,amount,unit','PATCH',{amount:b.amount,unit:b.unit,updated_at:new Date().toISOString(),updated_by:role});
     return rows.length?json(200,{price:rows[0]}):json(404,{error:'Activité introuvable.'});
+  }
+  if(resource==='proposal'){
+    if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});
+    let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
+    if(!uuid.test(b.request_id||''))return json(400,{error:'Référence invalide.'});
+    if(method==='PUT'){
+      const rows=await db('travel_requests?select=arrival,departure,adults,children,tours,schedule,style,amount,status&id=eq.'+b.request_id+'&limit=1');
+      if(!rows.length)return json(404,{error:'Dossier introuvable.'});
+      const now=new Date();let proposal;try{proposal=snapshot(rows[0],b,now)}catch(e){return json(400,{error:e.message})}
+      const token=createToken(),expires_at=expiryDate(now);
+      await db('proposal_links?on_conflict=request_id','POST',{request_id:b.request_id,token_hash:await hashToken(token),payload:proposal,created_at:now.toISOString(),expires_at,revoked:false},'resolution=merge-duplicates,return=representation');
+      return json(201,{token,expires_at});
+    }
+    if(method==='PATCH'){
+      if(b.action==='status'){const rows=await db('proposal_links?select=created_at,expires_at,revoked&request_id=eq.'+b.request_id+'&limit=1');return json(200,{active:!!(rows.length&&!rows[0].revoked&&Date.parse(rows[0].expires_at)>Date.now()),expires_at:rows[0]?.expires_at||null})}
+      if(b.action==='revoke'){await db('proposal_links?request_id=eq.'+b.request_id,'PATCH',{revoked:true});return json(200,{active:false})}
+    }
+    return json(405,{error:'Méthode non autorisée.'});
   }
   if(resource==='commercial'){
     if(role!=='owner')return json(403,{error:'Accès administrateur requis.'});

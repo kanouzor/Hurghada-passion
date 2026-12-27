@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V2.4
+Propositions client : à partir d’un dossier enregistré avec total positif, le Desk génère un lien privé en français ou anglais, lecture seule et impression PDF. Jeton aléatoire de 256 bits dans le fragment URL (seul le hash est stocké), 14 jours, révocable, remplacé par une nouvelle génération ; le prix/programme/dates/voyageurs modifiés ou une annulation révoquent le lien. Le contenu n’inclut pas les coordonnées, le nom, l’hôtel, la chambre, les coûts ou les notes internes ; le message destiné au voyageur est distinct et doit éviter les informations personnelles. Le lien peut être copié ou ouvert en brouillon WhatsApp. Le client répond à la conversation, sans paiement ni acceptation automatique. /proposal.html?demo=1 est une maquette fictive clairement identifiée, sans accès à la base. L’envoi public de demandes reste fermé.
+
 ## V2.3
 Espace /commercial.html réservé au propriétaire. Coûts directs par excursion (EUR/EGP/USD, taux manuel), simulation de prix non publiée, alerte de marge nulle/négative, comparaison concurrent datée (unité inconnue = aucun écart calculé). Premières références Hurghada Dream relevées le 27 décembre 2026 à partir de la page d’accueil ; prix de départ à confirmer et offres pas nécessairement équivalentes. Coût direct total par dossier renseignable dans le Desk. Synthèse des dossiers confirmés/terminés limitée aux 1 000 premiers, sans assimiler les montants à des encaissements ; marge uniquement sur les dossiers complets. La base et le proxy refusent le rôle terrain et le public. Aucun prix public ou coût fournisseur inventé.
 
