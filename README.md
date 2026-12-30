@@ -1,6 +1,11 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V3.0
+Parcours voyageurs FR/EN revisité : mosaïque d’accueil, navigation par envie, fiches d’excursions détaillées, comparaison de trois expériences, suggestions de séjour personnalisables, et présentation plus humaine de Florian et Mina. Les détails opérationnels non confirmés sont explicitement signalés. Les suggestions ne sont pas des forfaits vendus ; aucun prix ou départ nouveau n’est garanti.
+
+Passion Trip : /trip.html (FR), /trip.html?lang=en (EN). Compagnon de préparation mobile avec exemple fictif distinct, import de la sélection du site, dates de voyage et jours souhaités, checklist, liens vers les guides, manifestes pour ajouter à l’écran d’accueil (pas de promesse de fonctionnement hors ligne). Le brouillon contient uniquement des identifiants d’excursions, des dates et des cases cochées ; conservé dans le navigateur, effaçable, aucune requête API, aucun client réel, réservation ou paiement. Les propositions privées et la base partagée ne sont pas connectées à cet aperçu. Noindex. V2.8 Desk/Field, rôles, tarifs publics et verrou des demandes restent inchangés.
+
 ## V2.8
 Mise à jour des références concurrentes Hurghada Dream (catalogue et fiches détaillées, 27 décembre 2026) : 13 prix de départ, sources par offre, unités, promotions et conditions de comparaison. Giftun générique et bateau privatisé restent sans équivalence stricte vérifiée. Ces repères datés s’affichent directement sur les cartes de prix de Field en FR/EN/AR. Seules les références publiques (montant, unité, nom de formule, lien, date) sont retenues dans la réponse terrain authentifiée ; ni coûts fournisseurs ni notes commerciales internes. Aucun tarif de Hurghada Passion modifié automatiquement, aucune ouverture des réservations.
 

@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 const root=new URL('../public/',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 test('the validated identity is shared by every public and staff page',()=>{
- const pages=['index.html','en.html','desk.html','desk-en.html','field.html','commercial.html','marketing.html','preview.html','preview-en.html','proposal.html','guides/index.html','guides/en.html','guides/snorkeling.html','guides/snorkelling-en.html','guides/une-semaine.html','guides/one-week-en.html'];
+ const pages=['index.html','en.html','desk.html','desk-en.html','field.html','commercial.html','marketing.html','preview.html','preview-en.html','proposal.html','trip.html','guides/index.html','guides/en.html','guides/snorkeling.html','guides/snorkelling-en.html','guides/une-semaine.html','guides/one-week-en.html'];
  for(const page of pages){
   const html=read(page);
   assert.match(html,/href="\/brand-tokens.css"/,page);
@@ -16,7 +16,7 @@ test('the validated identity is shared by every public and staff page',()=>{
    assert.ok(existsSync(new URL(file,root)),page+' missing '+file);
   }
  }
- for(const file of ['manifest.json','manifest-en.json','manifest-field.json','manifest-field-ar.json']){
+ for(const file of ['manifest.json','manifest-en.json','manifest-field.json','manifest-field-ar.json','manifest-trip.json','manifest-trip-en.json']){
   const data=JSON.parse(read(file));assert.equal(data.theme_color,'#15373A');
   assert.deepEqual(data.icons.map(x=>x.sizes),['192x192','512x512']);
   for(const x of data.icons){
