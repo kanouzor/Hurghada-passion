@@ -1,6 +1,9 @@
 # Hurghada Passion — V2
 Site voyageurs FR/EN, Passion Desk (administration), Passion Field (terrain mobile). Catalogue de 16 entrées à valider avec les partenaires. Photos d’illustration IA à remplacer progressivement par des visuels authentiques autorisés.
 
+## V3.1
+Passion Studio : bibliothèque de relance organique de 30 publications et 10 Reels, chacun en français et anglais, avec texte, appel à l’action et brief visuel ou script de tournage. Filtrer semaine, format et langue ; définir le début indicatif (idéalement lundi), avant d’enregistrer chaque modèle ou les quatre contenus d’une semaine en brouillons modifiables via l’API privée existante. Cadence proposée de 4 contenus par semaine, pendant 10 semaines. Un brouillon non archivé existant pour le même modèle et la même langue est rouvert plutôt que dupliqué. Les dates initiales sont proposées pour les nouveaux brouillons, jamais modifiées automatiquement dans les contenus enregistrés. Bio FR/EN et plan de rénovation des anciens comptes. Aucun compte social connecté, aucune publication ni dépense automatique, aucun changement des réservations ou des tarifs. Les visuels et messages restent à relire avant diffusion ; les références au mode démonstration sont à actualiser avant l’ouverture réelle.
+
 ## V3.0
 Parcours voyageurs FR/EN revisité : mosaïque d’accueil, navigation par envie, fiches d’excursions détaillées, comparaison de trois expériences, suggestions de séjour personnalisables, et présentation plus humaine de Florian et Mina. Les détails opérationnels non confirmés sont explicitement signalés. Les suggestions ne sont pas des forfaits vendus ; aucun prix ou départ nouveau n’est garanti.
 
