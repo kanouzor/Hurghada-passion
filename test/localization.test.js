@@ -6,11 +6,11 @@ const code=f=>readFileSync(new URL('../public/'+f,import.meta.url),'utf8');
 function makeBrowser(lang){
   const nodes=new Map();
   function el(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,open:false,children:[],dataset:{},style:{},classList:{toggle(){}},addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return el('dialog-shell')}});return nodes.get(id)}
-  el('requestForm').arrival=el('arrival');el('requestForm').departure=el('departure');
-  const document={documentElement:{lang},getElementById:el,querySelectorAll:()=>[],addEventListener(){},body:el('body')};
-  const context=vm.createContext({document,URLSearchParams,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},console});
+  el('requestForm').arrival=el('arrival');el('requestForm').departure=el('departure');el('requestForm').notes=el('notes');
+  const session=new Map();const document={documentElement:{lang},getElementById:el,querySelectorAll:()=>[],addEventListener(){},body:el('body')};
+  const context=vm.createContext({document,URLSearchParams,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:k=>session.get(k)||null,setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)},console});
   const run=f=>vm.runInContext(code(f),context);
-  run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');run('excursion-details.js');
+  run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');run('excursion-details.js');run('trip-handoff.js');
   return {context,run,el,evaluate:src=>vm.runInContext(src,context)};
 }
 test('English HTML routes, identical canonical IDs, translated preferences and statuses',()=>{
@@ -139,5 +139,24 @@ test('local contact, city experiences and guide languages are visible across bot
  for(const i of [6,7,8,9]){
   const pic=readFileSync(new URL('../public/assets/travel-'+i+'.webp',import.meta.url));
   assert.equal(pic.subarray(8,12).toString(),'WEBP');
+ }
+});
+
+
+test('planner handoff opens the existing request at step two, preloads stay and preference notes, and drops removed/out-of-range dates',()=>{
+ for(const lang of ['fr','en']){
+  const b=makeBrowser(lang);b.run('site.js');
+  const prepared=b.evaluate("window.HP_TRIP_HANDOFF.save(sessionStorage,{ids:['orange','safari'],arrival:'2099-01-01',departure:'2099-01-08',schedule:{orange:'2099-01-02',safari:'2099-01-07'}},tours.map(t=>t.id))");assert.equal(prepared,true);
+  assert.equal(b.evaluate("applyPlannerHandoff('?plan=1')"),true);
+  assert.equal(b.evaluate('step'),1);assert.equal(b.el('trip').open,true);assert.equal(b.el('arrival').value,'2099-01-01');assert.equal(b.el('departure').value,'2099-01-08');
+  assert.match(b.el('preferredDayList').innerHTML,/data-preferred-day="orange" value="2099-01-02"/);
+  assert.match(b.evaluate('requestNotes()'),lang==='en'?/NOT confirmed/:/NON confirmés/);
+  assert.equal(b.evaluate("window.HP_TRIP_HANDOFF.consume(sessionStorage,allowedTourIds)"),null);
+  b.evaluate("toggle('orange');renderPreferredDays()");
+  assert.doesNotMatch(b.el('preferredDayList').innerHTML,/orange/);
+  b.evaluate("form.departure.value='2099-01-06';renderPreferredDays()");
+  assert.equal(b.evaluate('JSON.stringify(preferredDays)'),'{}');
+  b.el('notes').value='Just the two of us';
+  assert.equal(b.evaluate('requestNotes()'),'Just the two of us');
  }
 });

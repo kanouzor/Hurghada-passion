@@ -8,7 +8,7 @@ export function normalizeDraft(value,allowed){
  const ids=Array.isArray(s.ids)?[...new Set(s.ids.filter(id=>allowed.includes(id)))]:[];
  const arrival=validDate(s.arrival)?s.arrival:'',departure=daysBetween(arrival,s.departure)>0?s.departure:'';
  const schedule={};
- if(arrival&&departure&&s.schedule&&typeof s.schedule==='object')for(const id of ids){const date=s.schedule[id];if(validDate(date)&&date>=arrival&&date<departure)schedule[id]=date}
+ if(arrival&&departure&&s.schedule&&typeof s.schedule==='object')for(const id of ids){const date=s.schedule[id];if(id!=='conseil'&&validDate(date)&&date>=arrival&&date<departure)schedule[id]=date}
  const checked=Array.isArray(s.checked)?[...new Set(s.checked.filter(k=>checklistIds.includes(k)))]:[];
  return {ids,arrival,departure,schedule,checked};
 }

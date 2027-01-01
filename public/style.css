@@ -41,3 +41,6 @@
 .guides-all{margin-top:24px}
 @media(min-width:951px) and (max-width:1160px){.nav nav{gap:17px;font-size:13px}.nav{gap:12px}.wrap{padding-inline:29px}}
 @media(max-width:640px){.guides-grid{grid-template-columns:1fr;gap:14px}.footer-logo img{width:86px;height:86px}}
+
+/* Optional traveller date preferences — never a confirmed schedule. */
+.preferred-days{border:1px solid #b6d2c8;border-radius:10px;padding:13px 15px;background:#edf5ee}.preferred-days[hidden]{display:none}.preferred-days summary{cursor:pointer;font-size:14px;color:var(--hp-petrol);font-weight:700;min-height:28px;display:list-item;padding-block:5px}.preferred-days .muted{margin:8px 0 12px}.preferred-row{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #d5e5d9}.preferred-row span{flex:1;min-width:120px}.preferred-row input{width:156px!important;max-width:100%;background:#fff;min-height:44px}.preferred-note{font-size:12px;color:var(--hp-success);margin-top:5px}.preferred-note:empty{display:none}.summary-preferred{display:block;color:var(--hp-success);font-size:12px;margin-top:3px}.summary>small{display:block;margin-top:8px}

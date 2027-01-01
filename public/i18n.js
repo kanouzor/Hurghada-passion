@@ -1,6 +1,12 @@
 /* Locale-specific display labels; request types, activity IDs and statuses remain canonical. */
 const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
 const EN = {
+ 'Renseignez vos dates de séjour pour choisir un jour.':'Enter your holiday dates to choose a day.',
+ 'Les jours hors séjour ont été retirés.':'Days outside your holiday have been removed.',
+ 'Vos jours souhaités seront transmis comme préférences, pas comme dates confirmées.':'Your preferred days are shared as preferences, not as confirmed dates.',
+ 'Jour souhaité : ':'Preferred day: ',
+ 'Les jours souhaités restent à organiser avec nous.':'Preferred days still need to be arranged with us.',
+ 'Vos notes et jours souhaités dépassent la limite de 1 200 caractères. Raccourcissez vos notes.':'Your notes and preferred days exceed 1,200 characters. Please shorten your notes.',
  'Découvrir →':'Explore →','Comparer':'Compare','✓ Comparé':'✓ Compared','excursion à comparer':'excursion to compare','excursions à comparer':'excursions to compare','Comparez au maximum trois excursions. Retirez-en une avant d’en ajouter une autre.':'Compare up to three excursions. Remove one before adding another.',
  'Illustration IA':'AI illustration','Durée indicative':'Estimated duration','Prix de départ':'Starting price','Type d’expérience':'Experience type','Disponibilité':'Availability','À vérifier':'To check','Le programme, le transport, les inclusions, les restrictions et le prix final seront précisés avec notre équipe. Aucun départ n’est garanti à ce stade.':'The itinerary, transport, inclusions, restrictions and final price will be clarified with our team. No departure is guaranteed at this stage.','✓ Ajouté — retirer':'✓ Added — remove','+ Ajouter à mon séjour':'+ Add to my holiday','Retirer de la comparaison':'Remove from comparison','Comparez les durées, les types d’expérience et les prix affichés. Les prestations exactes restent à confirmer.':'Compare duration, experience type and displayed prices. Exact services still need confirmation.','Préparer mon séjour →':'Plan my holiday →',
 
