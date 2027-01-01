@@ -1,0 +1,27 @@
+# Programmes d'excursions V3.7 — base de validation interne
+
+Référence consultée le 1 janvier 2027 : catalogue de Hurghada Dream, fiches accessibles/indexées. Les programmes Hurghada Passion sont rédigés à neuf, en français et anglais. Ces repères ne sont PAS des prestations validées par Mina. Le site affiche un programme proposé ; les prix, jours de départ, capacités, conditions commerciales et taxes du concurrent ne sont pas repris.
+
+| ID | Référence opérationnelle (comparatif interne) |
+| --- | --- |
+| orange | https://hurghadadream.com/activite/orange-bay-white-island/ |
+| dolphin | https://hurghadadream.com/activite/journee-dauphins-en-mer/ |
+| safari | https://hurghadadream.com/activite/super-safari-desert/ |
+| louxor | https://hurghadadream.com/activite/luxor-formule-vip/ |
+| caire | https://hurghadadream.com/activite/le-caire-formule-vip/ |
+| mahmya | https://hurghadadream.com/activite/mahmya-island/ |
+| abu | https://hurghadadream.com/activite/tortues-abu-dabbab/ |
+| ozirea | https://hurghadadream.com/activite/ozirea-island/ |
+| speedboat | https://hurghadadream.com/activite/speed-boat/ |
+| quad | https://hurghadadream.com/activite/mini-safari-quad/ |
+| buggy | https://hurghadadream.com/activite/balade-buggy/ |
+| montgolfiere | https://hurghadadream.com/activite/luxor-formule-montgolfiere/ |
+| prive, giftun, arrivee, conseil | Formules propres envisagées par Hurghada Passion, pas d'équivalence exacte vérifiée. |
+
+## À confirmer avec Mina avant ouverture des demandes réelles
+- Pour chaque sortie : transport et zones de pickup, prestataires, durées, taille de groupe, langues, inclusions, options/frais (dont taxes maritimes) et prix.
+- Mer : équipement disponible, plages réellement accessibles, conditions météo, opérateur et règles de protection des animaux ; aucune garantie de rencontre.
+- Désert : équipement obligatoire, âges et conditions de santé, conditions de conduite.
+- Culture : guide, sites et musée choisis, billets standard/spéciaux, repas, transport privatif, conditions d'annulation/report de la montgolfière.
+- L'expérience reste à taille humaine ; ne promettre une capacité ni un accompagnement spécifique qu'après validation.
+- V3.7 ne modifie aucun tarif, API, statut de réservation, base, ni écran interne Mina.

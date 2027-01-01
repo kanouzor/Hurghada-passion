@@ -23,3 +23,31 @@
 .hero-trip-link{text-decoration:underline;text-underline-offset:3px;color:var(--hp-petrol);font-weight:750}
 
 .detail-guide-link{display:block;color:var(--hp-petrol);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:16px}
+
+/* V3.7 – excursion programmes */
+.detail-shell .detail-desc{font-size:16px;line-height:1.6;color:var(--hp-petrol)}
+.detail-section{margin:24px 0}
+.detail-section h3,.detail-practical h3{margin:0 0 10px;font:400 27px/1.15 var(--serif);color:var(--hp-petrol)}
+.detail-timeline{list-style:none;padding:0 0 0 5px;margin:18px 0 0;counter-reset:detail-step}
+.detail-timeline li{position:relative;padding:0 0 21px 43px;min-height:44px;counter-increment:detail-step}
+.detail-timeline li:not(:last-child){border-left:1px solid #c7d7ce;margin-left:15px;padding-left:28px}
+.detail-timeline li:last-child{margin-left:15px;padding-left:29px;padding-bottom:0}
+.detail-timeline li:before{content:counter(detail-step);display:grid;place-items:center;position:absolute;left:-15px;top:-2px;border-radius:50%;width:29px;height:29px;background:#dcece4;color:var(--hp-petrol);font-size:12px;font-weight:800}
+.detail-timeline li strong{font-size:15px;color:var(--hp-petrol)}
+.detail-timeline li p{margin:4px 0 0;color:var(--hp-muted);font-size:14px;line-height:1.55}
+.detail-package{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.detail-package .detail-section{margin:0;padding:16px;border-radius:10px;background:#e8f0e9;border:1px solid #d3e2d5}
+.detail-package .detail-options{background:#f2ede1;border-color:#e4dac5}
+.detail-package .detail-section h3{font-size:24px;margin-bottom:4px}
+.detail-section-note{font-size:12px;color:var(--hp-muted);margin:0 0 14px}
+.detail-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.detail-list li{position:relative;padding-left:21px;font-size:13px;line-height:1.45}
+.detail-list li:before{position:absolute;left:0;top:0;font-weight:800}
+.included-list li:before{content:'✓';color:#326c54}
+.options-list li:before{content:'+';color:#94663c}
+.detail-practical{margin:20px 0 0;padding:15px 16px;border-left:3px solid var(--hp-turquoise);background:#f1eee5;border-radius:0 7px 7px 0}
+.detail-practical h3{font-size:20px;margin:0 0 5px}
+.detail-practical p{font-size:13px;line-height:1.55;margin:0}
+.detail-shell .detail-actions{position:sticky;bottom:-27px;margin:17px -2px -3px;padding:12px 0 10px;background:var(--cream);border-top:1px solid #d6dacd;z-index:2}
+.detail-shell .detail-actions .btn{min-height:44px}
+@media(max-width:520px){.detail-package{grid-template-columns:1fr;gap:10px}.detail-section h3{font-size:25px}.detail-shell .detail-actions{bottom:-20px}.detail-shell .detail-actions .btn{font-size:12px;padding:10px 11px}.detail-visual img{height:170px}}

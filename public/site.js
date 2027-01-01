@@ -58,12 +58,23 @@ function readGuideLink(id){
  const pair=guideForTour[id];if(!pair)return '';
  const en=locale==='en-GB';return '<a class="detail-guide-link" href="/guides/'+pair[en?1:0]+'.html">'+(en?'Read our related guide →':'Lire notre guide pour bien choisir →')+'</a>';
 }
+function renderProgram(d,en){
+ if(!d)return '';
+ const label=(fr,english)=>en?english:fr;
+ const list=(items,cls)=>'<ul class="detail-list '+cls+'">'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>';
+ return '<section class="detail-section" aria-labelledby="detailProgramTitle"><h3 id="detailProgramTitle">'+label('Déroulement','Your day, step by step')+'</h3><ol class="detail-timeline">'+d.steps.map(([title,description])=>'<li><div><strong>'+esc(title)+'</strong><p>'+esc(description)+'</p></div></li>').join('')+'</ol></section>'+
+ '<div class="detail-package"><section class="detail-section detail-included" aria-labelledby="detailIncludedTitle"><h3 id="detailIncludedTitle">'+label('Ce qui est inclus','What’s included')+'</h3><p class="detail-section-note">'+label('Dans la formule de référence','In the proposed standard package')+'</p>'+list(d.included,'included-list')+'</section>'+
+ '<section class="detail-section detail-options" aria-labelledby="detailOptionsTitle"><h3 id="detailOptionsTitle">'+label('Options','Optional extras')+'</h3><p class="detail-section-note">'+label('Sur demande, supplément éventuel','On request, extra charge may apply')+'</p>'+list(d.options,'options-list')+'</section></div>'+
+ '<section class="detail-practical"><h3>'+label('Bon à savoir','Good to know')+'</h3><p>'+esc(d.practical)+'</p></section>';
+}
 function renderDetail(){
  const t=tours.find(x=>x.id===detailId);if(!t)return;
+ const en=locale==='en-GB',d=window.HP_EXCURSION_DETAILS?.[t.id]?.[en?'en':'fr'];
  $('detailTitle').textContent=t.name;
- $('detailContent').innerHTML='<div class="detail-visual"><img src="/assets/travel-'+t.pic+'.webp" alt="'+esc(tr('Visuel illustratif : ')+t.cat)+'"><small>'+tr('Illustration IA')+'</small></div><p class="detail-desc">'+esc(t.desc)+'</p><div class="detail-info"><div><span>'+tr('Durée indicative')+'</span><strong>'+esc(t.duration)+'</strong></div><div><span>'+tr('Prix de départ')+'</span><strong>'+esc(priceLabel(t.id))+'</strong></div><div><span>'+tr('Type d’expérience')+'</span><strong>'+esc(t.cat)+'</strong></div><div><span>'+tr('Disponibilité')+'</span><strong>'+tr('À vérifier')+'</strong></div></div><p class="booking-note detail-caution">'+tr('Le programme, le transport, les inclusions, les restrictions et le prix final seront précisés avec notre équipe. Aucun départ n’est garanti à ce stade.')+'</p><div class="detail-actions"><button type="button" class="btn primary" data-detail-add="'+t.id+'">'+tr(selected.has(t.id)?'✓ Ajouté — retirer':'+ Ajouter à mon séjour')+'</button><button type="button" class="btn outline" data-detail-compare="'+t.id+'">'+tr(compareIds.has(t.id)?'Retirer de la comparaison':'Comparer')+'</button></div>'+readGuideLink(t.id);
+ $('detailContent').innerHTML='<div class="detail-visual"><img src="/assets/travel-'+t.pic+'.webp" alt="'+esc(tr('Visuel illustratif : ')+t.cat)+'"><small>'+tr('Illustration IA')+'</small></div><p class="detail-desc">'+esc(d?.intro||t.desc)+'</p><div class="detail-info"><div><span>'+tr('Durée indicative')+'</span><strong>'+esc(t.duration)+'</strong></div><div><span>'+tr('Prix de départ')+'</span><strong>'+esc(priceLabel(t.id))+'</strong></div><div><span>'+tr('Type d’expérience')+'</span><strong>'+esc(t.cat)+'</strong></div><div><span>'+tr('Disponibilité')+'</span><strong>'+(en?'On request':'Sur demande')+'</strong></div></div>'+
+ '<p class="booking-note detail-caution">'+(d?(en?'Proposed itinerary: we confirm timing, inclusions, extras and the final price with you before booking.':'Programme proposé : on confirme ensemble les horaires, les prestations, les suppléments et le prix final avant réservation.'):tr('Le programme, le transport, les inclusions, les restrictions et le prix final seront précisés avec notre équipe. Aucun départ n’est garanti à ce stade.'))+'</p>'+renderProgram(d,en)+readGuideLink(t.id)+'<div class="detail-actions"><button type="button" class="btn primary" data-detail-add="'+t.id+'">'+tr(selected.has(t.id)?'✓ Ajouté — retirer':'+ Ajouter à mon séjour')+'</button><button type="button" class="btn outline" data-detail-compare="'+t.id+'">'+tr(compareIds.has(t.id)?'Retirer de la comparaison':'Comparer')+'</button></div>';
 }
-function openDetail(id){if(!tours.some(t=>t.id===id))return;detailId=id;renderDetail();$('tourDetail').showModal()}
+function openDetail(id){if(!tours.some(t=>t.id===id))return;detailId=id;renderDetail();$('tourDetail').showModal();$('tourDetail').querySelector('.dialog-shell').scrollTop=0}
 $('closeDetail').onclick=()=>$('tourDetail').close();
 $('detailContent').addEventListener('click',e=>{const a=e.target.closest('[data-detail-add]'),c=e.target.closest('[data-detail-compare]');if(a)toggle(a.dataset.detailAdd);if(c){toggleCompare(c.dataset.detailCompare);$('tourDetail').close()}});
 function renderComparison(){

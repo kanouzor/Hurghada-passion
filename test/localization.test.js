@@ -10,7 +10,7 @@ function makeBrowser(lang){
   const document={documentElement:{lang},getElementById:el,querySelectorAll:()=>[],addEventListener(){},body:el('body')};
   const context=vm.createContext({document,URLSearchParams,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},console});
   const run=f=>vm.runInContext(code(f),context);
-  run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');
+  run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');run('excursion-details.js');
   return {context,run,el,evaluate:src=>vm.runInContext(src,context)};
 }
 test('English HTML routes, identical canonical IDs, translated preferences and statuses',()=>{
@@ -80,4 +80,30 @@ test('guide deep links focus a known tour/category without selecting it or openi
   assert.equal(b.evaluate('selected.size'),0);assert.equal(b.el('trip').open,false);
   assert.equal(b.evaluate("applyCatalogueEntry('?tour=unknown&interest=__proto__')"),false);
  }
+});
+
+test('every excursion has a complete bilingual programme, inclusions, options and practical advice',()=>{
+ for(const lang of ['fr','en']){
+  const b=makeBrowser(lang);b.run('site.js');
+  const ids=JSON.parse(b.evaluate('JSON.stringify(tours.map(t=>t.id))'));
+  assert.equal(ids.length,16);
+  for(const id of ids){
+   const d=JSON.parse(b.evaluate('JSON.stringify(window.HP_EXCURSION_DETAILS['+JSON.stringify(id)+']['+JSON.stringify(lang)+'])'));
+   assert.ok(d.intro.length>100,id);assert.ok(d.steps.length>=3,id);
+   assert.ok(d.steps.every(s=>s.length===2&&s[0].length>2&&s[1].length>20),id);
+   assert.ok(d.included.length>=3&&d.options.length>=2&&d.practical.length>45,id);
+   b.evaluate('openDetail('+JSON.stringify(id)+')');
+   const html=b.el('detailContent').innerHTML;
+   assert.match(html,lang==='fr'?/Déroulement/:/Your day, step by step/);
+   assert.match(html,lang==='fr'?/Ce qui est inclus/:/What’s included/);
+   assert.match(html,lang==='fr'?/Options/:/Optional extras/);
+   assert.match(html,/detail-practical/);
+   assert.match(html,/data-detail-add=/);
+   assert.doesNotMatch(html,/hurghadadream|Hurghada Dream/i);
+   b.el('tourDetail').close();
+  }
+  assert.equal(b.evaluate('selected.size'),0);
+ }
+ assert.match(code('index.html'),/excursion-details\.js.*site\.js/);
+ assert.match(code('en.html'),/excursion-details\.js.*site\.js/);
 });
