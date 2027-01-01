@@ -323,7 +323,7 @@
  ["Direction votre hôtel","Trajet jusqu’à votre hébergement, premiers repères utiles et coordonnées de votre contact sur place pour la suite du séjour."]],
  ["Transfert aéroport d’Hurghada–hôtel convenu","Accueil personnel par Mina selon disponibilité","Conseils pratiques à l’arrivée et organisation des arrêts convenus"],
  ["Arrêts carte SIM ou épicerie à organiser à l’avance","Transfert retour, siège enfant selon disponibilité","Véhicule pour groupe ou bagages supplémentaires"],
- "Les achats (carte SIM, courses, etc.) sont à votre charge aux prix du commerce. Le trajet, les éventuels frais d’attente et les arrêts sont convenus avant votre arrivée. Mina reste votre contact local durant le séjour."),
+ "Les achats (carte SIM, courses, etc.) sont à votre charge aux prix du commerce. Le trajet, les éventuels frais d’attente et les arrêts sont convenus avant votre arrivée. Florian reste joignable en français à distance et Mina votre contact local durant le séjour."),
  en: detail("After a flight, the last thing you want is a survival challenge involving your suitcases. Mina can meet you at the airport, take you to your hotel and share the little tips that make all the difference. Welcome to Egypt!",[
  ["Before your flight","Share your arrival time, flight, hotel and group size. We'll agree where to meet."],
  ["Welcome to Hurghada","Mina meets you after arrival formalities and luggage collection, according to the confirmed transfer."],
@@ -332,20 +332,20 @@
  ["Off to your hotel","Transfer to your accommodation, useful local tips and your local contact details for the rest of the holiday."]],
  ["Agreed Hurghada airport-to-hotel transfer","Personal welcome by Mina subject to availability","Arrival advice and arrangement of agreed stops"],
  ["SIM or grocery stops arranged in advance","Return transfer, child seat subject to availability","Larger vehicle for groups or extra luggage"],
- "SIM cards and groceries are paid for by you at shop prices. The route, any waiting fees and stops are agreed before arrival. Mina remains your local contact during the stay.")
+ "SIM cards and groceries are paid for by you at shop prices. The route, any waiting fees and stops are agreed before arrival. Florian remains reachable remotely in French and Mina remains your local contact during the stay.")
  },
  conseil: {
  fr: detail("Mer, désert, pyramides… et une seule semaine de vacances ? Respirez ! Vous n’êtes pas chef de projet, vous êtes en vacances. Dites-nous ce que vous aimez et on vous aide à construire un séjour qui vous ressemble.",[
  ["Faisons connaissance","Indiquez vos dates, votre hôtel, vos envies, les personnes qui voyagent avec vous et votre budget."],
  ["On imagine votre séjour","Nous étudions un enchaînement réaliste des activités, en gardant du temps pour le repos."],
- ["On ajuste ensemble, même sur place","On modifie les sorties, le rythme et les formules avant de vous présenter une proposition claire. Une fois à Hurghada, Mina reste votre contact même les jours sans excursion."]],
+ ["On ajuste ensemble, même sur place","On modifie les sorties, le rythme et les formules avant de vous présenter une proposition claire. Une fois à Hurghada, Florian reste joignable à distance en français et Mina vous accompagne sur place, même les jours sans excursion."]],
  ["Échange avec notre équipe","Suggestions d’activités adaptées","Proposition récapitulative sans engagement"],
  ["Sorties privées ou petit groupe","Programme pour famille, couple ou amis","Occasion spéciale ou transfert"],
  "L’échange ne vaut pas réservation. Les excursions et prestations payantes sont détaillées dans votre proposition."),
  en: detail("Sea, desert, pyramids… and only one week's holiday? Take a breath! You're on holiday, not managing a project. Tell us what you love and we'll help create a trip that feels like you.",[
  ["Let's get to know you","Share your dates, hotel, interests, fellow travellers and budget."],
  ["Imagine your stay","We'll work out a realistic sequence of activities, leaving time to relax."],
- ["Adjust together, even during your stay","We'll refine trips, pace and packages before presenting a clear proposal. During your stay, Mina is still your local contact, even on days with no excursion."]],
+ ["Adjust together, even during your stay","We'll refine trips, pace and packages before presenting a clear proposal. During your stay, Florian remains reachable remotely in French and Mina is your local contact, even on days with no excursion."]],
  ["Conversation with our team","Suitable activity suggestions","A proposal with no obligation"],
  ["Private or small-group outings","Family, couple or friends' itinerary","Special occasion or transfer"],
  "Our discussion is not a booking. Paid excursions and services are detailed separately in your proposal.")

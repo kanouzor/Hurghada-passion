@@ -32,3 +32,6 @@ Référence consultée le 1 janvier 2027 : catalogue de Hurghada Dream, fiches a
 - Pendant tout le séjour : Florian prépare l'offre et répond en français, Mina reste le contact local (questions, conseils, aide à communiquer, transport et coordination). Même un jour sans excursion. Pas de permanence 24 h/24, de garantie de résolution ou d'assistance d'urgence. Le numéro professionnel reste à ajouter.
 - Culture : Mina choisit et paie le guide francophone ; transport privé par Mina possible selon disponibilité. Bateau : équipage / encadrement généralement anglophone ; préparation en français.
 - En cas de croissance, bâtir un réseau de chauffeurs et guides de confiance (non présenté comme existant sur le site). Valider le cadre professionnel, les qualifications, les assurances et les fournisseurs. 
+
+## Promesse affinée avec Florian (V3.8.1)
+Pendant tout le séjour, même sans sortie prévue, Florian reste le contact à distance en français et Mina le contact sur place (anglais courant, français simple, avocat de formation — aucune prestation juridique proposée). Mina pourra organiser un relais de confiance quand nécessaire et disponible. La satisfaction et le plaisir des voyageurs passent avant la vente d'autres prestations ; pas de garantie de permanence 24h/24 ni de résolution de chaque problème.

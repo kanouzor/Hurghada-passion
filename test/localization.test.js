@@ -114,6 +114,9 @@ test('local contact, city experiences and guide languages are visible across bot
   const html=code(lang==='fr'?'index.html':'en.html');
   assert.match(html,/id="sur-place"/);assert.match(html,/data-interest="local"/);
   assert.match(html,/Mina/);assert.match(html,/SIM/);
+  assert.match(html,lang==='fr'?/Florian reste joignable en français, à distance/:/Florian remains reachable remotely in French/);
+  assert.match(html,lang==='fr'?/avocat de formation/:/trained as a lawyer/);
+  assert.match(html,lang==='fr'?/anglais couramment/:/fluent English/);
   assert.match(html,lang==='fr'?/même sans excursion/i:/without an excursion/i);
   assert.equal(b.evaluate("applyCatalogueEntry('?interest=local')"),true);
   assert.match(b.el('resultCount').textContent,/^3 /);

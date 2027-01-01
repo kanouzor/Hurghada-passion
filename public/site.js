@@ -73,7 +73,8 @@ function localGuideNote(t,en){
  const sea=['orange','dolphin','prive','mahmya','giftun','abu','ozirea','speedboat'].includes(t.id);
  const heading=culture?(en?'Your cultural guide':'Votre guide culturel'):sea?(en?'On the water':'Sur place, en mer'):(en?'Your local contact':'Votre contact sur place');
  const body=culture?(en?'Mina arranges the French-speaking cultural guide and can personally drive you on a private itinerary, subject to availability.':'Mina organise et rémunère le guide francophone. Il peut aussi assurer votre trajet privé selon disponibilité.'):sea?(en?'The crew or local guide is generally English-speaking. In French, Florian prepares the trip and Mina coordinates it locally.':'L’équipage ou le guide sur place est généralement anglophone. Florian vous explique le programme en français et Mina coordonne la sortie.'): (en?'Mina coordinates the service in Hurghada, and remains your local contact during the stay.':'Mina coordonne la prestation à Hurghada et reste votre contact local pendant le séjour.');
- return '<aside class="detail-local-note"><strong>'+heading+'</strong><p>'+body+'</p></aside>';
+ const support=en?'Throughout your holiday, Florian stays reachable remotely in French. Mina is your local contact in fluent English and basic French, with a trusted alternative when possible.':'Pendant tout votre séjour, Florian reste joignable à distance en français. Mina est votre contact local en anglais courant et en français simple, avec un relais de confiance si nécessaire et disponible.';
+ return '<aside class="detail-local-note"><strong>'+heading+'</strong><p>'+body+'</p><p class="detail-support">'+support+'</p></aside>';
 }
 function renderDetail(){
  const t=tours.find(x=>x.id===detailId);if(!t)return;
