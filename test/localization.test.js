@@ -8,7 +8,7 @@ function makeBrowser(lang){
   function el(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,open:false,children:[],dataset:{},style:{},classList:{toggle(){}},addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return el('dialog-shell')}});return nodes.get(id)}
   el('requestForm').arrival=el('arrival');el('requestForm').departure=el('departure');
   const document={documentElement:{lang},getElementById:el,querySelectorAll:()=>[],addEventListener(){},body:el('body')};
-  const context=vm.createContext({document,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},console});
+  const context=vm.createContext({document,URLSearchParams,window:{scrollTo(){}},fetch:async()=>({ok:true,json:async()=>({configured:false})}),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},console});
   const run=f=>vm.runInContext(code(f),context);
   run('i18n.js');run(lang==='en'?'catalogue-en.js':'catalogue.js');
   return {context,run,el,evaluate:src=>vm.runInContext(src,context)};
@@ -69,4 +69,15 @@ test('Desk alert tracks newly arrived requests once, excludes initial/manual rec
  assert.equal(b.evaluate('unseen.size'),0);
  assert.equal(b.el('statusFilter').value,'Nouvelle');
  assert.equal(b.el('newAlert').hidden,true);
+});
+
+test('guide deep links focus a known tour/category without selecting it or opening a booking',()=>{
+ for(const lang of ['fr','en']){
+  const b=makeBrowser(lang);b.run('site.js');
+  assert.equal(b.evaluate("applyCatalogueEntry('?interest=desert')"),true);assert.match(b.el('resultCount').textContent,/^3 /);
+  assert.equal(b.evaluate("applyCatalogueEntry('?tour=orange')"),true);assert.equal(b.el('tourDetail').open,true);assert.match(b.el('detailTitle').textContent,/Orange Bay/);
+  assert.match(b.el('detailContent').innerHTML,lang==='en'?/orange-bay-or-mahmya/:/orange-bay-ou-mahmya/);
+  assert.equal(b.evaluate('selected.size'),0);assert.equal(b.el('trip').open,false);
+  assert.equal(b.evaluate("applyCatalogueEntry('?tour=unknown&interest=__proto__')"),false);
+ }
 });

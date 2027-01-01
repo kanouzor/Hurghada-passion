@@ -1,1 +1,1 @@
-{"name":"hurghada-passion","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"node server.js","test":"node --test"},"engines":{"node":">=20"}}
+{"name":"hurghada-passion","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"node server.js","test":"node --test","build:guides":"node scripts/build-guides.mjs"},"engines":{"node":">=20"}}
