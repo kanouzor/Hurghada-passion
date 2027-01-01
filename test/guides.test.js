@@ -3,12 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {guides} from '../content/guides.mjs';
 const root=new URL('../public/',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8'),domain='https://hurghada-passion.vercel.app';
-test('ten bilingual original guides are crawlable, linked and correctly identified as previews',()=>{
- assert.equal(guides.length,5);const titles=new Set(),slugs=new Set(),sitemap=read('sitemap.xml');
+test('fourteen bilingual original guides are crawlable, linked and correctly identified as previews',()=>{
+ assert.equal(guides.length,7);const titles=new Set(),slugs=new Set(),sitemap=read('sitemap.xml');
  const tourIds=new Set([...read('catalogue.js').matchAll(/id:'([^']+)'/g)].map(m=>m[1]));
  for(const g of guides)for(const lang of ['fr','en']){
   const d=g[lang],other=g[lang==='fr'?'en':'fr'],path='guides/'+d.slug+'.html',html=read(path);
-  assert.ok(d.sections.length>=5);assert.ok(d.faq.length>=2);
+  assert.ok(d.sections.length>=5);assert.ok(d.faq.length>=3);
+  assert.ok(d.scene.title&&d.scene.body.length>160);assert.ok(d.gear.length>=2);assert.ok(d.action.title&&d.action.text);
+  assert.match(html,/id="scene"/);assert.match(html,/Situation illustrative, pas un témoignage client|Illustrative example, not a customer testimonial/);
+  assert.match(html,/id="gear"/);assert.ok(html.includes('href="#scene"'));assert.ok(html.includes('href="#gear"'));
+  for(const [key] of d.gear)assert.ok(html.includes('data-gear-key="'+key+'"'));
+  assert.ok(d.sections.flatMap(([h,b])=>[h,...(Array.isArray(b)?b:[b])]).join(' ').split(/\s+/).length>210);
   assert.ok(!titles.has(d.title));titles.add(d.title);assert.ok(!slugs.has(d.slug));slugs.add(d.slug);
   assert.match(html,new RegExp('<html lang="'+lang+'">'));assert.ok(html.includes('href="'+domain+'/'+path+'"'));
   assert.ok(html.includes('hreflang="fr" href="'+domain+'/guides/'+g.fr.slug+'.html"'));
@@ -23,7 +28,7 @@ test('ten bilingual original guides are crawlable, linked and correctly identifi
   for(const id of g.tours){assert.ok(tourIds.has(id));assert.ok(html.includes('?tour='+id+'#experiences'))}
   for(const [,link] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g))assert.ok(existsSync(new URL(link==='/'?'index.html':link.slice(1),root)),path+' missing '+link);
  }
- assert.equal(titles.size,10);assert.equal(slugs.size,10);
+ assert.equal(titles.size,14);assert.equal(slugs.size,14);
  assert.equal((sitemap.match(/<loc>/g)||[]).length,18);
  assert.doesNotMatch(sitemap,/desk|field|proposal|marketing|commercial|preview|trip.html/);
 });
