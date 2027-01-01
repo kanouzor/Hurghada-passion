@@ -15,7 +15,7 @@ function makeBrowser(lang){
 }
 test('English HTML routes, identical canonical IDs, translated preferences and statuses',()=>{
  const fr=makeBrowser('fr'),en=makeBrowser('en');
- assert.equal(en.evaluate('window.HP_TOURS.length'),16);
+ assert.equal(en.evaluate('window.HP_TOURS.length'),19);
  assert.equal(en.evaluate('JSON.stringify(window.HP_TOURS.map(t=>[t.id,t.pic]))'),fr.evaluate('JSON.stringify(window.HP_TOURS.map(t=>[t.id,t.pic]))'));
  assert.match(code('en.html'),/lang="en"/);assert.match(code('desk-en.html'),/lang="en"/);
  assert.match(code('en.html'),/<option value="Petit groupe">Small group<\/option>/);
@@ -27,7 +27,7 @@ test('English HTML routes, identical canonical IDs, translated preferences and s
 test('shared booking script renders and filters French and English catalogues',()=>{
  for(const lang of ['fr','en']){
   const b=makeBrowser(lang);b.run('site.js');
-  assert.match(b.el('resultCount').textContent,/^16 /);
+  assert.match(b.el('resultCount').textContent,/^19 /);
   assert.match(b.el('cards').innerHTML,/Orange Bay/);
   b.evaluate("toggle('orange')");
   assert.equal(b.el('navCount').textContent,1);
@@ -86,7 +86,7 @@ test('every excursion has a complete bilingual programme, inclusions, options an
  for(const lang of ['fr','en']){
   const b=makeBrowser(lang);b.run('site.js');
   const ids=JSON.parse(b.evaluate('JSON.stringify(tours.map(t=>t.id))'));
-  assert.equal(ids.length,16);
+  assert.equal(ids.length,19);
   for(const id of ids){
    const d=JSON.parse(b.evaluate('JSON.stringify(window.HP_EXCURSION_DETAILS['+JSON.stringify(id)+']['+JSON.stringify(lang)+'])'));
    assert.ok(d.intro.length>100,id);assert.ok(d.steps.length>=3,id);
@@ -106,4 +106,35 @@ test('every excursion has a complete bilingual programme, inclusions, options an
  }
  assert.match(code('index.html'),/excursion-details\.js.*site\.js/);
  assert.match(code('en.html'),/excursion-details\.js.*site\.js/);
+});
+
+test('local contact, city experiences and guide languages are visible across both locales',()=>{
+ for(const lang of ['fr','en']){
+  const b=makeBrowser(lang);b.run('site.js');
+  const html=code(lang==='fr'?'index.html':'en.html');
+  assert.match(html,/id="sur-place"/);assert.match(html,/data-interest="local"/);
+  assert.match(html,/Mina/);assert.match(html,/SIM/);
+  assert.match(html,lang==='fr'?/même sans excursion/i:/without an excursion/i);
+  assert.equal(b.evaluate("applyCatalogueEntry('?interest=local')"),true);
+  assert.match(b.el('resultCount').textContent,/^3 /);
+  for(const id of ['ville','spa','taxi']){
+   assert.match(b.el('cards').innerHTML,new RegExp('data-detail="'+id+'"'));
+   assert.match(html,new RegExp('data-open-tour="'+id+'"'));
+  }
+  b.evaluate("openDetail('arrivee')");
+  assert.match(b.el('detailContent').innerHTML,/SIM/);
+  assert.match(b.el('detailContent').innerHTML,lang==='fr'?/épicerie/:/grocery/);
+  b.el('tourDetail').close();
+  b.evaluate("openDetail('louxor')");
+  assert.match(b.el('detailContent').innerHTML,lang==='fr'?/Mina organise et rémunère le guide francophone/:/Mina arranges the French-speaking cultural guide/);
+  b.el('tourDetail').close();
+  b.evaluate("openDetail('orange')");
+  assert.match(b.el('detailContent').innerHTML,lang==='fr'?/généralement anglophone/:/generally English-speaking/);
+  assert.equal(b.evaluate('selected.size'),0);
+ }
+ assert.match(code('trip.html'),/id="localContactLink"/);
+ for(const i of [6,7,8,9]){
+  const pic=readFileSync(new URL('../public/assets/travel-'+i+'.webp',import.meta.url));
+  assert.equal(pic.subarray(8,12).toString(),'WEBP');
+ }
 });

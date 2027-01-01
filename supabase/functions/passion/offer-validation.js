@@ -1,4 +1,4 @@
-const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee']);
+const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee']);
 const units=new Set(['person','group']);
 function string(v,max){if(typeof v!=='string'||v.trim().length>max)throw Error('invalid_text');return v.trim()}
 export function identify(body){

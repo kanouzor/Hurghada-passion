@@ -9,7 +9,7 @@ let secret;
 try{secret=JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')||'{}').default}catch{}
 const dbKey=secret||legacy;
 const baseHeaders={apikey:dbKey,'Content-Type':'application/json',...(secret?{}:{Authorization:'Bearer '+legacy})};
-const priceIds=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee']);
+const priceIds=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee']);
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const fieldSelect='id,name,phone,hotel,hotel_room,arrival,departure,adults,children,tours,schedule,status';
 function json(status,body){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}

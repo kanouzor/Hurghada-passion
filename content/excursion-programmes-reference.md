@@ -25,3 +25,10 @@ Référence consultée le 1 janvier 2027 : catalogue de Hurghada Dream, fiches a
 - Culture : guide, sites et musée choisis, billets standard/spéciaux, repas, transport privatif, conditions d'annulation/report de la montgolfière.
 - L'expérience reste à taille humaine ; ne promettre une capacité ni un accompagnement spécifique qu'après validation.
 - V3.7 ne modifie aucun tarif, API, statut de réservation, base, ni écran interne Mina.
+
+## V3.8 — notre offre propre et l'accompagnement de Mina
+- Nouveaux IDs : ville (découverte personnalisée), spa (massage et bien-être), taxi (trajets sur demande). Les trois formules sont en attente de prix, de détails opérationnels et de validation de Mina ; aucune prestation d'un concurrent n'est recopiée.
+- Transfert arrivée : accueil personnel de Mina lorsqu'il est disponible ; aide carte SIM, achats au commerce local aux prix affichés, arrêts selon demande et coûts convenus. Le client règle ses achats.
+- Pendant tout le séjour : Florian prépare l'offre et répond en français, Mina reste le contact local (questions, conseils, aide à communiquer, transport et coordination). Même un jour sans excursion. Pas de permanence 24 h/24, de garantie de résolution ou d'assistance d'urgence. Le numéro professionnel reste à ajouter.
+- Culture : Mina choisit et paie le guide francophone ; transport privé par Mina possible selon disponibilité. Bateau : équipage / encadrement généralement anglophone ; préparation en français.
+- En cas de croissance, bâtir un réseau de chauffeurs et guides de confiance (non présenté comme existant sur le site). Valider le cadre professionnel, les qualifications, les assurances et les fournisseurs. 

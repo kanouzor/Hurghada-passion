@@ -26,7 +26,7 @@ grant select,insert,update on public.travel_requests to service_role;
 -- V2: private field operations, published excursion prices and independent access roles.
 alter table public.travel_requests add column if not exists hotel_room text not null default '' check (char_length(hotel_room)<=30);
 create table if not exists public.excursion_prices (
- tour_id text primary key check(tour_id in ('orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee')),
+ tour_id text primary key check(tour_id in ('orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee')),
  amount numeric(10,2) check(amount is null or (amount>0 and amount<=100000)),
  unit text not null default 'person' check(unit in ('person','group')),
  updated_at timestamptz not null default now(),
@@ -35,7 +35,7 @@ create table if not exists public.excursion_prices (
 insert into public.excursion_prices(tour_id,unit) values
  ('orange','person'),('dolphin','person'),('safari','person'),('louxor','person'),('caire','person'),
  ('prive','group'),('mahmya','person'),('giftun','person'),('abu','person'),('ozirea','person'),('speedboat','group'),
- ('quad','person'),('buggy','group'),('montgolfiere','person'),('arrivee','group')
+ ('quad','person'),('buggy','group'),('montgolfiere','person'),('ville','group'),('spa','person'),('taxi','group'),('arrivee','group')
  on conflict(tour_id) do nothing;
 create table if not exists public.team_access (
  role text primary key check(role in ('owner','field')),

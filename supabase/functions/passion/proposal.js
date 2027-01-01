@@ -1,4 +1,4 @@
-const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee','conseil']);
+const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee','conseil']);
 export const proposalToken=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 export const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 export const createToken=()=>hex(crypto.getRandomValues(new Uint8Array(32)));

@@ -13,6 +13,9 @@ window.HP_TOURS = [
 {id:'quad',name:'Desert quad biking',cat:'Desert',duration:'Half day',pic:2,tag:'Adventure',desc:'Discover desert trails with guidance suited to your experience.'},
 {id:'buggy',name:'Buggy & desert landscapes',cat:'Desert',duration:'Half day',pic:2,tag:'Adventure',desc:'A trip across desert trails and hills, arranged to suit the group.'},
 {id:'montgolfiere',name:'Luxor & hot air balloon',cat:'Culture',duration:'Tailor-made',pic:3,tag:'Exceptional',desc:'Plan a trip to Luxor including a sunrise balloon flight, weather and conditions permitting.'},
-{id:'arrivee',name:'Airport welcome & transfer',cat:'Services',duration:'On arrival',pic:5,tag:'Peace of mind',desc:'Arrange your arrival and transfer to your accommodation with our team.'},
-{id:'conseil',name:'Help me choose',cat:'Services',duration:'Tailor-made',pic:5,tag:'Advice',desc:'Tell us about your holiday and we will suggest activities suited to your group.'}
+{id:'ville',name:'Hurghada like a local',cat:'In Hurghada',duration:'Half day',pic:6,tag:'Local life',desc:'Neighbourhoods, marina, markets and favourite local spots: discover the city with a local, without rushing.'},
+{id:'spa',name:'Massage & spa time',cat:'In Hurghada',duration:'Tailor-made',pic:7,tag:'Relaxation',desc:'A relaxing break between adventures: choose a massage or spa package to suit you.'},
+{id:'taxi',name:'Taxi & private driver',cat:'In Hurghada',duration:'On request',pic:8,tag:'Freedom',desc:'A restaurant, errands or a trip around town? Mina can arrange your ride, subject to availability.'},
+{id:'arrivee',name:'Airport welcome & transfer',cat:'Services',duration:'On arrival',pic:9,tag:'Peace of mind',desc:'Mina welcomes you, takes you to your hotel and helps with a SIM card and local recommendations.'},
+{id:'conseil',name:'Help me choose',cat:'Services',duration:'Tailor-made',pic:5,tag:'Advice',desc:'A question, help on the ground or ideas for your outings? Florian and Mina are here to help.'}
 ];

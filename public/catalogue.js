@@ -13,6 +13,9 @@ window.HP_TOURS = [
 {id:'quad',name:'Quad dans le désert',cat:'Désert',duration:'Demi-journée',pic:2,tag:'Aventure',desc:'Découvrir les pistes désertiques avec un accompagnement adapté à votre expérience.'},
 {id:'buggy',name:'Buggy & paysages désertiques',cat:'Désert',duration:'Demi-journée',pic:2,tag:'Aventure',desc:'Une sortie sur les pistes et les reliefs du désert, à organiser selon le groupe.'},
 {id:'montgolfiere',name:'Louxor & montgolfière',cat:'Culture',duration:'Sur mesure',pic:3,tag:'Exception',desc:'Imaginer un séjour à Louxor avec un survol à l’aube, lorsque les conditions le permettent.'},
-{id:'arrivee',name:'Accueil & transfert aéroport',cat:'Services',duration:'À l’arrivée',pic:5,tag:'Sérénité',desc:'Préparer votre arrivée et le trajet vers votre hébergement avec notre équipe.'},
-{id:'conseil',name:'Aidez-moi à choisir',cat:'Services',duration:'Sur mesure',pic:5,tag:'Conseil',desc:'Racontez-nous votre voyage : nous étudierons les activités qui correspondent à votre groupe.'}
+{id:'ville',name:'Hurghada comme un local',cat:'À Hurghada',duration:'Demi-journée',pic:6,tag:'Vie locale',desc:'Quartiers, marina, marchés et petites adresses : découvrez la ville avec un habitant, sans courir.'},
+{id:'spa',name:'Massage & moment spa',cat:'À Hurghada',duration:'Sur mesure',pic:7,tag:'Bien-être',desc:'Une parenthèse de détente entre deux aventures : massage ou formule spa selon vos envies.'},
+{id:'taxi',name:'Taxi & chauffeur privé',cat:'À Hurghada',duration:'À la demande',pic:8,tag:'Liberté',desc:'Un restaurant, une course ou une sortie en ville ? Mina organise votre trajet, selon disponibilité.'},
+{id:'arrivee',name:'Accueil & transfert aéroport',cat:'Services',duration:'À l’arrivée',pic:9,tag:'Sérénité',desc:'Mina vous accueille, vous emmène à l’hôtel et vous aide à trouver une carte SIM et de bonnes adresses locales.'},
+{id:'conseil',name:'Aidez-moi à choisir',cat:'Services',duration:'Sur mesure',pic:5,tag:'Conseil',desc:'Une question, un besoin sur place ou envie de préparer vos sorties ? Florian et Mina sont là pour vous aider.'}
 ];

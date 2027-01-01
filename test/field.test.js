@@ -17,12 +17,12 @@ test('Field localisation: all strings, canonical trip IDs, persisted language an
   const b=makeField(lang);await new Promise(r=>setImmediate(r));
   assert.equal(b.document.documentElement.dir,lang==='ar'?'rtl':'ltr');
   assert.equal(b.el('language').value,lang);
-  assert.equal(b.eval('tours.length'),16);
-  assert.equal(b.eval('tours.map(t=>t.id).join(",")'),'orange,dolphin,safari,louxor,caire,prive,mahmya,giftun,abu,ozirea,speedboat,quad,buggy,montgolfiere,arrivee,conseil');
+  assert.equal(b.eval('tours.length'),19);
+  assert.equal(b.eval('tours.map(t=>t.id).join(",")'),'orange,dolphin,safari,louxor,caire,prive,mahmya,giftun,abu,ozirea,speedboat,quad,buggy,montgolfiere,ville,spa,taxi,arrivee,conseil');
   assert.equal(b.eval('Object.keys(copy).filter(k=>!window.HP_FIELD_AR[k]).length'),0);
   b.eval("prices=[{tour_id:'orange',amount:29.5,unit:'person'}];renderPrices()");
   assert.match(b.el('priceList').innerHTML,lang==='ar'?/أورنج باي/:/Orange Bay/);
-  assert.match(b.el('priceList').innerHTML,/29.5/);
+  assert.match(b.el('priceList').innerHTML,/29.5/);assert.match(b.el('priceList').innerHTML,lang==='ar'?/مساج وسبا/:lang==='en'?/Massage &amp; spa time/:/Massage &amp; moment spa/);
   b.eval("benchmarks=[{tour_id:'orange',benchmark_eur:35,benchmark_unit:'person',benchmark_name:'Hurghada Dream – Orange Bay',benchmark_url:'https://hurghadadream.com/catalogue',benchmark_date:'2026-12-27',supplier_amount:123456,benchmark_note:'PRIVATE NOTE'},{tour_id:'quad',benchmark_eur:20,benchmark_unit:'group',benchmark_url:'javascript:alert(1)'}];renderPrices()");
   assert.match(b.el('priceList').innerHTML,/Hurghada Dream/);
   assert.match(b.el('priceList').innerHTML,/2026-12-27/);

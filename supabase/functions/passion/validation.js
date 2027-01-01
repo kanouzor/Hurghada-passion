@@ -1,4 +1,4 @@
-const allowed=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee','conseil']);
+const allowed=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee','conseil']);
 const statuses=['Nouvelle','Proposition envoyée','Confirmée','Terminée','Annulée'];
 const styles=['Petit groupe','Sortie privée','Peu importe, conseillez-moi'];
 const text=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';

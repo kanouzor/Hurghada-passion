@@ -64,16 +64,16 @@
  ["Karnak","Découverte du vaste complexe de temples et de ses impressionnantes colonnes."],
  ["De l’autre côté du Nil","Déjeuner, traversée du fleuve selon la formule, puis temple d’Hatchepsout et colosses de Memnon."],
  ["La vallée des Rois","Visite des tombeaux accessibles avec le guide, puis retour à Hurghada en soirée."]],
- ["Transport en minivan pour la formule petit groupe","Guide égyptologue dans la langue convenue","Billets des sites du circuit standard","Déjeuner au restaurant","Traversée du Nil prévue dans cette formule"],
- ["Entrée au tombeau de Toutankhamon ou autres tombeaux à billet spécial","Véhicule et guide privés","Formule avec nuit sur place ou montgolfière"],
+ ["Transport en minivan pour la formule petit groupe","Guide égyptologue francophone recruté et organisé par Mina","Billets des sites du circuit standard","Déjeuner au restaurant","Traversée du Nil prévue dans cette formule"],
+ ["Entrée au tombeau de Toutankhamon ou autres tombeaux à billet spécial","Trajet avec Mina en véhicule privé selon disponibilité, et guide dédié","Formule avec nuit sur place ou montgolfière"],
  "Journée longue : notre équipe vous aide à choisir une formule adaptée. Les billets spéciaux et boissons hors repas seront détaillés dans le prix final."),
  en: detail("Remember your history lessons? Today they come to life, supersized. From Karnak's columns to the pharaohs' tombs, we'll introduce you to ancient Egypt. No PhD in hieroglyphics required: that's what the guide is for!",[
  ["Very early start","Drive from Hurghada to Luxor, with a break en route."],
  ["Karnak","Explore the vast temple complex and its impressive columns."],
  ["Across the Nile","Lunch, river crossing depending on the package, then Hatshepsut's temple and the Colossi of Memnon."],
  ["Valley of the Kings","Explore accessible tombs with your guide, then return to Hurghada in the evening."]],
- ["Minivan transport for the small-group package","Egyptologist guide in the agreed language","Standard itinerary admission tickets","Restaurant lunch","Nile crossing planned for this package"],
- ["Tutankhamun's tomb or other separately ticketed tombs","Private vehicle and guide","Overnight or hot air balloon package"],
+ ["Minivan transport for the small-group package","French-speaking Egyptologist guide arranged by Mina (other languages on request)","Standard itinerary admission tickets","Restaurant lunch","Nile crossing planned for this package"],
+ ["Tutankhamun's tomb or other separately ticketed tombs","Private transport with Mina subject to availability, and a dedicated guide","Overnight or hot air balloon package"],
  "A long day: we'll help choose a package that suits you. Special tickets and drinks not covered by the meal will be detailed in your quote.")
  },
  caire: {
@@ -83,8 +83,8 @@
  ["Les trésors de l’Égypte","Visite du musée prévu dans votre formule, avec les explications du guide."],
  ["Déjeuner et Nil","Pause dans un restaurant ; balade sur le Nil dans la formule qui la prévoit."],
  ["Retour ou nuit sur place","Retour tardif à Hurghada, ou programme étalé sur deux jours sur demande."]],
- ["Transport aller-retour en minivan pour la formule journée","Guide égyptologue dans la langue convenue","Accès standard au plateau de Gizeh et au musée du circuit","Déjeuner"],
- ["Entrée à l’intérieur d’une pyramide (billet distinct)","Balade sur le Nil si non comprise dans la formule","Transport privatif ou formule deux jours avec hébergement"],
+ ["Transport aller-retour en minivan pour la formule journée","Guide égyptologue francophone recruté et organisé par Mina","Accès standard au plateau de Gizeh et au musée du circuit","Déjeuner"],
+ ["Entrée à l’intérieur d’une pyramide (billet distinct)","Balade sur le Nil si non comprise dans la formule","Trajet privatif avec Mina selon disponibilité ou formule deux jours avec hébergement"],
  "Nous vous indiquons précisément le musée, le trajet et les admissions choisis dans votre proposition. Les entrées spéciales et boissons ne sont pas incluses par défaut."),
  en: detail("You've seen the pyramids a thousand times in photos. Wait until you're standing at the foot of the Great Pyramid! The Sphinx has kept its secrets for millennia: it might not answer your questions, but your guide certainly can.",[
  ["Night departure","We arrange the journey from Hurghada to make the most of your day in Cairo."],
@@ -92,8 +92,8 @@
  ["Egypt's treasures","Explore the museum included in your package, with your guide."],
  ["Lunch and the Nile","Restaurant break; a river trip on packages that include it."],
  ["Return or overnight stay","Late return to Hurghada, or a two-day itinerary on request."]],
- ["Return minivan transport on the day-trip package","Egyptologist guide in the agreed language","Standard Giza Plateau and itinerary museum admission","Lunch"],
- ["Interior of a pyramid (separate ticket)","Nile boat ride if not in the package","Private transport or two-day package with accommodation"],
+ ["Return minivan transport on the day-trip package","French-speaking Egyptologist guide arranged by Mina (other languages on request)","Standard Giza Plateau and itinerary museum admission","Lunch"],
+ ["Interior of a pyramid (separate ticket)","Nile boat ride if not in the package","Private transport with Mina subject to availability, or two-day package with accommodation"],
  "Your quote specifies the museum, route and admission tickets. Special admissions and drinks are not included by default.")
  },
  prive: {
@@ -246,46 +246,106 @@
  ["Le lever du soleil vu d’en haut","Accueil, briefing et vol en montgolfière avec l’opérateur autorisé, si les conditions permettent le décollage."],
  ["Louxor sur terre","Visite prévue de Karnak, du temple d’Hatchepsout et de la vallée des Rois."],
  ["Déjeuner puis retour","Repas dans un restaurant local, retour vers Hurghada ou nuit supplémentaire."]],
- ["Transferts convenus depuis Hurghada","Billet pour le vol en montgolfière","Entrées standard des sites de l’itinéraire journée","Déjeuner dans la formule journée"],
- ["Nuitée à Louxor pour un rythme plus confortable","Visites ou tombeaux à billet supplémentaire","Véhicule et guide privés"],
+ ["Transferts convenus depuis Hurghada","Billet pour le vol en montgolfière","Guide égyptologue francophone pour les visites culturelles","Entrées standard des sites de l’itinéraire journée","Déjeuner dans la formule journée"],
+ ["Nuitée à Louxor pour un rythme plus confortable","Visites ou tombeaux à billet supplémentaire","Trajet avec Mina en véhicule privé selon disponibilité, et guide dédié"],
  "Le vol dépend de la météo et des autorisations, et certaines restrictions d’accès s’appliquent. Nous précisons les conditions de report dans votre proposition."),
  en: detail("Yes, the alarm will ring ridiculously early. But when the sun rises over Luxor and the Nile appears beneath your feet, you might forgive your alarm clock. Then it's back to earth to explore the temples for real.",[
  ["Night departure or the day before","Travel to Luxor with arrangements suited to a dawn take-off."],
  ["Sunrise from above","Welcome, briefing and balloon flight with the authorised operator, if conditions permit take-off."],
  ["Luxor on the ground","Planned visits to Karnak, Hatshepsut's temple and the Valley of the Kings."],
  ["Lunch and return","Local restaurant lunch, then return to Hurghada or an additional night."]],
- ["Agreed transfers from Hurghada","Hot air balloon flight ticket","Standard admission to sites in the day itinerary","Lunch in the day package"],
- ["Overnight stay in Luxor for a gentler pace","Additional visits or separately ticketed tombs","Private vehicle and guide"],
+ ["Agreed transfers from Hurghada","Hot air balloon flight ticket","French-speaking Egyptologist guide for cultural visits","Standard admission to sites in the day itinerary","Lunch in the day package"],
+ ["Overnight stay in Luxor for a gentler pace","Additional visits or separately ticketed tombs","Private transport with Mina subject to availability, and a dedicated guide"],
  "Flying depends on weather and authorisation, and access restrictions apply. Rescheduling terms will be explained in your quote.")
  },
+ ville: {
+ fr: detail("Hurghada, c’est bien plus que la piscine de votre hôtel ! On vous emmène voir la ville qui vit derrière les cartes postales : des quartiers animés, de bonnes odeurs, des petites adresses et, promis, pas besoin de devenir expert en négociation au bout de dix minutes.",[
+ ["On vient vous chercher","Mina organise le départ depuis votre hôtel et construit la balade selon vos envies."],
+ ["La ville au quotidien","Direction les quartiers vivants, le vieux Hurghada, les commerces et marchés locaux selon le circuit choisi."],
+ ["Entre mer et traditions","Un détour par la marina, les environs de la mosquée ou un lieu de vie local, selon ce qui vous intéresse et les possibilités d’accès."],
+ ["Une pause à l’égyptienne","Envie de goûter quelque chose, prendre un thé ou rapporter un souvenir ? Mina vous aide à trouver une adresse et à comprendre les prix."],
+ ["Retour à votre hôtel","On adapte le rythme, les arrêts et le retour à votre groupe."]],
+ ["Trajet aller-retour depuis l’hôtel","Circuit en ville convenu ensemble","Accompagnement local et conseils de Mina"],
+ ["Pause thé, dégustation ou repas local","Arrêts personnalisés : marché, boutiques, marina ou visite du soir","Prolongation de la balade avec chauffeur"],
+ "Les consommations, achats et entrées particulières restent à votre charge sauf mention contraire dans votre devis. Nous adaptons l’itinéraire aux horaires d’ouverture et à vos envies."),
+ en: detail("Hurghada is much more than your hotel pool! Discover the city beyond the postcards: lively neighbourhoods, tempting aromas and little local favourites. No need to become an expert haggler in the first ten minutes.",[
+ ["Hotel pickup","Mina arranges pickup and plans the route around your preferences."],
+ ["Everyday local life","Explore lively neighbourhoods, old Hurghada, shops and markets according to the chosen itinerary."],
+ ["Sea and traditions","A detour to the marina, the area around the mosque or a local meeting place, depending on your wishes and access."],
+ ["An Egyptian break","Fancy a tea, a taste of local food or a souvenir? Mina can recommend a spot and help with prices."],
+ ["Back to your hotel","The pace, stops and return are tailored to your group."]],
+ ["Return hotel transfer","Agreed city itinerary","Local accompaniment and advice from Mina"],
+ ["Tea, food tasting or local meal","Tailored stops: market, shops, marina or evening visit","Longer outing with a driver"],
+ "Drinks, purchases and special admissions are at your expense unless included in the quote. We'll adapt the route to opening times and your wishes.")
+ },
+ spa: {
+ fr: detail("Après avoir joué les aventuriers dans le désert et les poissons dans la mer Rouge, place à la méduse zen ! Un massage, un moment de calme et un peu de temps pour vous — la seule performance attendue, c’est de réussir à déconnecter.",[
+ ["On choisit votre parenthèse","Dites-nous si vous préférez un massage relaxant ou une formule spa plus complète. Mina recherche un établissement adapté."],
+ ["Rendez-vous au spa","Horaire et trajet organisés selon la formule. L’équipe du spa vous accueille et vous présente le soin retenu."],
+ ["Déconnexion","Profitez du massage et, selon votre formule, des espaces ou soins de bien-être convenus."],
+ ["Retour tranquille","Retour à l’hôtel ou prolongation de votre sortie en ville si vous le souhaitez."]],
+ ["Réservation du créneau auprès de l’établissement","Massage ou prestation de bien-être choisie","Coordination locale par Mina"],
+ ["Transfert hôtel aller-retour","Formule hammam, sauna ou soins complémentaires si disponibles","Formule duo ou rendez-vous groupé"],
+ "La durée, les prestations exactes, le prix et les conditions du spa sont confirmés ensemble avant réservation. Signalez vos besoins ou contre-indications directement à l’établissement."),
+ en: detail("After playing adventurer in the desert and fish in the Red Sea, it's time for the zen jellyfish! A massage, a quiet moment and some time for yourself — the only achievement expected is switching off.",[
+ ["Choose your break","Tell us whether you prefer a relaxing massage or a longer spa package. Mina looks for a suitable venue."],
+ ["Your spa appointment","Timing and transport arranged according to the package. The spa welcomes you and explains the chosen treatment."],
+ ["Switch off","Enjoy your massage and, depending on the package, the agreed wellness facilities or treatments."],
+ ["A relaxed return","Return to the hotel or continue your outing in town if you wish."]],
+ ["Reservation with the spa","Chosen massage or wellness service","Local coordination by Mina"],
+ ["Return hotel transfers","Hammam, sauna or extra treatments if available","Couples' package or group appointment"],
+ "Duration, exact services, price and spa conditions are agreed before booking. Tell the venue directly about any relevant needs or contraindications.")
+ },
+ taxi: {
+ fr: detail("Envie d’un dîner en ville, d’une course ou d’improviser une petite escapade ? Pas besoin de transformer votre téléphone en centre de recherche de taxis. Mina est chauffeur sur place : dites-lui où vous voulez aller et on organise le trajet.",[
+ ["Vous nous dites où aller","Adresse de départ et destination, nombre de voyageurs et heure souhaitée."],
+ ["Le trajet est organisé","Mina vous confirme sa disponibilité, le véhicule et le prix avant votre départ."],
+ ["On vient vous chercher","Rendez-vous au lieu convenu et trajet direct ou avec les arrêts prévus ensemble."],
+ ["Et pour le retour ?","On prévoit un horaire de retour ou un second trajet si vous le souhaitez."]],
+ ["Trajet convenu dans le devis","Chauffeur et véhicule adapté au groupe","Rendez-vous et tarif définis à l’avance"],
+ ["Aller-retour, attente sur place ou plusieurs arrêts","Déplacement hors Hurghada","Chauffeur à disposition pour une demi-journée ou journée"],
+ "Mina assure les trajets selon sa disponibilité. Les coûts d’attente, de distance supplémentaire et les sièges enfant éventuels sont convenus avant le départ."),
+ en: detail("Fancy dinner in town, a shopping trip or a little spontaneous outing? No need to turn your phone into a taxi research centre. Mina is a local driver: tell him where you'd like to go and we'll arrange the ride.",[
+ ["Tell us where to go","Pickup address, destination, number of passengers and preferred time."],
+ ["Arrange the ride","Mina confirms availability, vehicle and price before departure."],
+ ["Pickup","Meet at the agreed spot and travel directly or with the planned stops."],
+ ["And the way back?","Arrange a return time or a second trip if you wish."]],
+ ["Ride agreed in your quote","Driver and vehicle matched to the group","Meeting point and fare agreed in advance"],
+ ["Return ride, waiting time or several stops","Travel outside Hurghada","Half-day or full-day driver hire"],
+ "Mina drives subject to availability. Waiting time, extra distance and potential child-seat needs are agreed before departure.")
+ },
  arrivee: {
- fr: detail("Après l’avion, la dernière chose dont vous avez envie, c’est un épisode de Koh-Lanta avec vos valises. On prépare votre accueil à Hurghada pour que les vacances commencent dès la sortie de l’aéroport.",[
- ["Avant votre vol","Vous nous communiquez votre heure d’arrivée, votre vol, votre hôtel et la taille de votre groupe."],
- ["À l’arrivée","Rendez-vous convenu avec le chauffeur après les formalités et récupération des bagages."],
- ["Direction votre hôtel","Trajet en véhicule adapté à votre groupe et à vos valises."]],
- ["Trajet aéroport d’Hurghada–hôtel selon le devis","Chauffeur et véhicule correspondant au nombre de voyageurs","Organisation du rendez-vous en amont"],
- ["Transfert retour vers l’aéroport","Siège enfant selon disponibilité","Véhicule pour groupe ou bagages supplémentaires"],
- "Formule sur mesure. Le lieu de rendez-vous, les bagages et les conditions d’attente en cas de retard seront convenus avec vous."),
- en: detail("After a flight, the last thing you want is a survival challenge involving your suitcases. We'll arrange your welcome in Hurghada so that your holiday starts the moment you leave the airport.",[
- ["Before your flight","Tell us your arrival time, flight, hotel and group size."],
- ["On arrival","Meet the driver at the agreed spot after arrival formalities and collecting your luggage."],
- ["Off to the hotel","Transfer in a vehicle suited to your group and bags."]],
- ["Hurghada airport-to-hotel transfer as quoted","Driver and vehicle matched to passenger numbers","Meeting arrangements in advance"],
- ["Return airport transfer","Child seat subject to availability","Larger vehicle for groups or extra luggage"],
- "Tailor-made service. We'll agree the meeting point, luggage arrangements and waiting terms in the event of a delay.")
+ fr: detail("Après l’avion, la dernière chose dont vous avez envie, c’est un épisode de Koh-Lanta avec vos valises. Mina peut vous attendre à l’aéroport, vous emmener jusqu’à votre hôtel et vous donner les petits tuyaux qui changent tout. Bienvenue en Égypte !",[
+ ["Avant votre vol","Vous nous communiquez votre heure d’arrivée, votre vol, votre hôtel et la taille de votre groupe. On convient du lieu de rendez-vous."],
+ ["Bienvenue à Hurghada","Mina vous retrouve à la sortie après les formalités et les bagages, selon le transfert confirmé."],
+ ["Une carte SIM locale ?","Si vous en avez besoin, il vous conseille sur les offres et peut organiser un arrêt pour acheter la vôtre."],
+ ["Un passage par l’épicerie ?","Eau, boissons et petites choses à grignoter : sur demande, arrêt dans un commerce local aux prix affichés, loin des achats improvisés à l’aéroport."],
+ ["Direction votre hôtel","Trajet jusqu’à votre hébergement, premiers repères utiles et coordonnées de votre contact sur place pour la suite du séjour."]],
+ ["Transfert aéroport d’Hurghada–hôtel convenu","Accueil personnel par Mina selon disponibilité","Conseils pratiques à l’arrivée et organisation des arrêts convenus"],
+ ["Arrêts carte SIM ou épicerie à organiser à l’avance","Transfert retour, siège enfant selon disponibilité","Véhicule pour groupe ou bagages supplémentaires"],
+ "Les achats (carte SIM, courses, etc.) sont à votre charge aux prix du commerce. Le trajet, les éventuels frais d’attente et les arrêts sont convenus avant votre arrivée. Mina reste votre contact local durant le séjour."),
+ en: detail("After a flight, the last thing you want is a survival challenge involving your suitcases. Mina can meet you at the airport, take you to your hotel and share the little tips that make all the difference. Welcome to Egypt!",[
+ ["Before your flight","Share your arrival time, flight, hotel and group size. We'll agree where to meet."],
+ ["Welcome to Hurghada","Mina meets you after arrival formalities and luggage collection, according to the confirmed transfer."],
+ ["Need a local SIM?","He can advise on available offers and arrange a stop to buy your own SIM if needed."],
+ ["A quick grocery stop?","Water, drinks and snacks: on request, stop at a local shop with displayed prices rather than relying on airport purchases."],
+ ["Off to your hotel","Transfer to your accommodation, useful local tips and your local contact details for the rest of the holiday."]],
+ ["Agreed Hurghada airport-to-hotel transfer","Personal welcome by Mina subject to availability","Arrival advice and arrangement of agreed stops"],
+ ["SIM or grocery stops arranged in advance","Return transfer, child seat subject to availability","Larger vehicle for groups or extra luggage"],
+ "SIM cards and groceries are paid for by you at shop prices. The route, any waiting fees and stops are agreed before arrival. Mina remains your local contact during the stay.")
  },
  conseil: {
  fr: detail("Mer, désert, pyramides… et une seule semaine de vacances ? Respirez ! Vous n’êtes pas chef de projet, vous êtes en vacances. Dites-nous ce que vous aimez et on vous aide à construire un séjour qui vous ressemble.",[
  ["Faisons connaissance","Indiquez vos dates, votre hôtel, vos envies, les personnes qui voyagent avec vous et votre budget."],
  ["On imagine votre séjour","Nous étudions un enchaînement réaliste des activités, en gardant du temps pour le repos."],
- ["On ajuste ensemble","On modifie les sorties, le rythme et les formules avant de vous présenter une proposition claire."]],
+ ["On ajuste ensemble, même sur place","On modifie les sorties, le rythme et les formules avant de vous présenter une proposition claire. Une fois à Hurghada, Mina reste votre contact même les jours sans excursion."]],
  ["Échange avec notre équipe","Suggestions d’activités adaptées","Proposition récapitulative sans engagement"],
  ["Sorties privées ou petit groupe","Programme pour famille, couple ou amis","Occasion spéciale ou transfert"],
  "L’échange ne vaut pas réservation. Les excursions et prestations payantes sont détaillées dans votre proposition."),
  en: detail("Sea, desert, pyramids… and only one week's holiday? Take a breath! You're on holiday, not managing a project. Tell us what you love and we'll help create a trip that feels like you.",[
  ["Let's get to know you","Share your dates, hotel, interests, fellow travellers and budget."],
  ["Imagine your stay","We'll work out a realistic sequence of activities, leaving time to relax."],
- ["Adjust together","We'll refine trips, pace and packages before presenting a clear proposal."]],
+ ["Adjust together, even during your stay","We'll refine trips, pace and packages before presenting a clear proposal. During your stay, Mina is still your local contact, even on days with no excursion."]],
  ["Conversation with our team","Suitable activity suggestions","A proposal with no obligation"],
  ["Private or small-group outings","Family, couple or friends' itinerary","Special occasion or transfer"],
  "Our discussion is not a booking. Paid excursions and services are detailed separately in your proposal.")

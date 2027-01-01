@@ -27,8 +27,9 @@ function openTrip(){form.hidden=false;$('success').hidden=true;$('progress').hid
 function checkStage(){if(step===0&&!selected.size){$('error').textContent=tr('Choisissez une expérience ou « Aidez-moi à choisir ».');return false}if(step===1){const curr=document.querySelector('[data-stage="1"]');for(const i of curr.querySelectorAll('input,select,textarea'))if(!i.reportValidity())return false;if(form.departure.value<=form.arrival.value){$('error').textContent=tr('Le départ doit être après l’arrivée.');return false}}return true}
 $('filters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;refresh()}});$('cards').addEventListener('click',e=>{let a=e.target.closest('[data-add]'),d=e.target.closest('[data-detail]'),c=e.target.closest('[data-compare]');if(a)toggle(a.dataset.add);else if(d)openDetail(d.dataset.detail);else if(c)toggleCompare(c.dataset.compare)});$('picker').addEventListener('click',e=>{let b=e.target.closest('[data-pick]');if(b)toggle(b.dataset.pick)});$('search').addEventListener('input',renderCards);
 
-const interests={sea:'orange',desert:'safari',culture:'louxor',private:'speedboat'};
+const interests={sea:'orange',desert:'safari',culture:'louxor',private:'speedboat',local:'ville'};
 document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{const t=tours.find(x=>x.id===interests[a.dataset.interest]);if(t){filter=t.cat;$('search').value='';refresh()}}));
+document.querySelectorAll('[data-open-tour]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openDetail(a.dataset.openTour)}));
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{for(const id of b.dataset.set.split(',')){if(tours.some(x=>x.id===id))selected.add(id)}refresh();openTrip()});
 // Links from travel guides may open a known excursion or filter a category; never add a booking choice.
 function applyCatalogueEntry(search){
@@ -52,7 +53,7 @@ function toggleCompare(id){
 }
 const guideForTour={
  orange:['orange-bay-ou-mahmya','orange-bay-or-mahmya'],mahmya:['orange-bay-ou-mahmya','orange-bay-or-mahmya'],giftun:['snorkeling','snorkelling-en'],dolphin:['snorkeling','snorkelling-en'],abu:['snorkeling','snorkelling-en'],ozirea:['orange-bay-ou-mahmya','orange-bay-or-mahmya'],
- safari:['safari-desert-hurghada','hurghada-desert-safari'],quad:['safari-desert-hurghada','hurghada-desert-safari'],buggy:['safari-desert-hurghada','hurghada-desert-safari'],louxor:['louxor-ou-le-caire','luxor-or-cairo'],caire:['louxor-ou-le-caire','luxor-or-cairo'],montgolfiere:['louxor-ou-le-caire','luxor-or-cairo'],prive:['excursion-petit-groupe-ou-privee','small-group-or-private-excursion'],speedboat:['excursion-petit-groupe-ou-privee','small-group-or-private-excursion'],conseil:['hurghada-en-famille','hurghada-family-excursions'],arrivee:['une-semaine','one-week-en']
+ safari:['safari-desert-hurghada','hurghada-desert-safari'],quad:['safari-desert-hurghada','hurghada-desert-safari'],buggy:['safari-desert-hurghada','hurghada-desert-safari'],louxor:['louxor-ou-le-caire','luxor-or-cairo'],caire:['louxor-ou-le-caire','luxor-or-cairo'],montgolfiere:['louxor-ou-le-caire','luxor-or-cairo'],prive:['excursion-petit-groupe-ou-privee','small-group-or-private-excursion'],speedboat:['excursion-petit-groupe-ou-privee','small-group-or-private-excursion'],conseil:['hurghada-en-famille','hurghada-family-excursions'],arrivee:['une-semaine','one-week-en'],ville:['une-semaine','one-week-en'],spa:['une-semaine','one-week-en'],taxi:['une-semaine','one-week-en']
 };
 function readGuideLink(id){
  const pair=guideForTour[id];if(!pair)return '';
@@ -67,12 +68,19 @@ function renderProgram(d,en){
  '<section class="detail-section detail-options" aria-labelledby="detailOptionsTitle"><h3 id="detailOptionsTitle">'+label('Options','Optional extras')+'</h3><p class="detail-section-note">'+label('Sur demande, supplément éventuel','On request, extra charge may apply')+'</p>'+list(d.options,'options-list')+'</section></div>'+
  '<section class="detail-practical"><h3>'+label('Bon à savoir','Good to know')+'</h3><p>'+esc(d.practical)+'</p></section>';
 }
+function localGuideNote(t,en){
+ const culture=['louxor','caire','montgolfiere'].includes(t.id);
+ const sea=['orange','dolphin','prive','mahmya','giftun','abu','ozirea','speedboat'].includes(t.id);
+ const heading=culture?(en?'Your cultural guide':'Votre guide culturel'):sea?(en?'On the water':'Sur place, en mer'):(en?'Your local contact':'Votre contact sur place');
+ const body=culture?(en?'Mina arranges the French-speaking cultural guide and can personally drive you on a private itinerary, subject to availability.':'Mina organise et rémunère le guide francophone. Il peut aussi assurer votre trajet privé selon disponibilité.'):sea?(en?'The crew or local guide is generally English-speaking. In French, Florian prepares the trip and Mina coordinates it locally.':'L’équipage ou le guide sur place est généralement anglophone. Florian vous explique le programme en français et Mina coordonne la sortie.'): (en?'Mina coordinates the service in Hurghada, and remains your local contact during the stay.':'Mina coordonne la prestation à Hurghada et reste votre contact local pendant le séjour.');
+ return '<aside class="detail-local-note"><strong>'+heading+'</strong><p>'+body+'</p></aside>';
+}
 function renderDetail(){
  const t=tours.find(x=>x.id===detailId);if(!t)return;
  const en=locale==='en-GB',d=window.HP_EXCURSION_DETAILS?.[t.id]?.[en?'en':'fr'];
  $('detailTitle').textContent=t.name;
  $('detailContent').innerHTML='<div class="detail-visual"><img src="/assets/travel-'+t.pic+'.webp" alt="'+esc(tr('Visuel illustratif : ')+t.cat)+'"><small>'+tr('Illustration IA')+'</small></div><p class="detail-desc">'+esc(d?.intro||t.desc)+'</p><div class="detail-info"><div><span>'+tr('Durée indicative')+'</span><strong>'+esc(t.duration)+'</strong></div><div><span>'+tr('Prix de départ')+'</span><strong>'+esc(priceLabel(t.id))+'</strong></div><div><span>'+tr('Type d’expérience')+'</span><strong>'+esc(t.cat)+'</strong></div><div><span>'+tr('Disponibilité')+'</span><strong>'+(en?'On request':'Sur demande')+'</strong></div></div>'+
- '<p class="booking-note detail-caution">'+(d?(en?'Proposed itinerary: we confirm timing, inclusions, extras and the final price with you before booking.':'Programme proposé : on confirme ensemble les horaires, les prestations, les suppléments et le prix final avant réservation.'):tr('Le programme, le transport, les inclusions, les restrictions et le prix final seront précisés avec notre équipe. Aucun départ n’est garanti à ce stade.'))+'</p>'+renderProgram(d,en)+readGuideLink(t.id)+'<div class="detail-actions"><button type="button" class="btn primary" data-detail-add="'+t.id+'">'+tr(selected.has(t.id)?'✓ Ajouté — retirer':'+ Ajouter à mon séjour')+'</button><button type="button" class="btn outline" data-detail-compare="'+t.id+'">'+tr(compareIds.has(t.id)?'Retirer de la comparaison':'Comparer')+'</button></div>';
+ '<p class="booking-note detail-caution">'+(d?(en?'Proposed itinerary: we confirm timing, inclusions, extras and the final price with you before booking.':'Programme proposé : on confirme ensemble les horaires, les prestations, les suppléments et le prix final avant réservation.'):tr('Le programme, le transport, les inclusions, les restrictions et le prix final seront précisés avec notre équipe. Aucun départ n’est garanti à ce stade.'))+'</p>'+localGuideNote(t,en)+renderProgram(d,en)+readGuideLink(t.id)+'<div class="detail-actions"><button type="button" class="btn primary" data-detail-add="'+t.id+'">'+tr(selected.has(t.id)?'✓ Ajouté — retirer':'+ Ajouter à mon séjour')+'</button><button type="button" class="btn outline" data-detail-compare="'+t.id+'">'+tr(compareIds.has(t.id)?'Retirer de la comparaison':'Comparer')+'</button></div>';
 }
 function openDetail(id){if(!tours.some(t=>t.id===id))return;detailId=id;renderDetail();$('tourDetail').showModal();$('tourDetail').querySelector('.dialog-shell').scrollTop=0}
 $('closeDetail').onclick=()=>$('tourDetail').close();

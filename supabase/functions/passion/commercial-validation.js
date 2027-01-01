@@ -1,4 +1,4 @@
-const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','arrivee']);
+const ids=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee']);
 const units=['person','group'];
 const money=(v,max=100000,zero=true)=>v===null||typeof v==='number'&&Number.isFinite(v)&&v>=(zero?0:0.01)&&v<=max&&Math.abs(Math.round(v*100)-v*100)<1e-5;
 const clean=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
