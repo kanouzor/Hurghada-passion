@@ -33,3 +33,11 @@
 @media(max-width:380px){.field-tabs button{font-size:11px}.day-count span{font-size:10px}.day-card .guest-actions .btn{flex-grow:1}.day-count{padding:9px 4px}}
 
 .meeting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.meeting-grid[hidden]{display:none}.meeting-alert{font-size:12px;color:#805327;background:#f8f2e5;border-radius:7px;padding:9px;margin:6px 0 12px}.meeting-alert:empty{display:none}.meeting-inline{background:#edf5ee;border-radius:7px;padding:8px 10px;margin:9px 0;color:var(--hp-petrol);font-size:12px}.meeting-inline p{margin:3px 0}.meeting-inline strong{font-size:13px}.meeting-inline.pending{background:#f8f2e5}.meeting-inline.pending strong{color:#805327}.day-card .guest-actions .btn{flex-grow:1}.agenda-card .agenda-actions{display:grid;gap:6px;flex-shrink:0}.agenda-card .agenda-actions .btn{min-height:40px}#meetingDialog .stage .consent{flex-direction:row;align-items:flex-start}#meetingDialog .stage .consent input{width:auto;margin-top:3px}@media(max-width:365px){.meeting-grid{grid-template-columns:1fr}}
+.price-label{font-size:14px;color:var(--hp-petrol);margin:14px 0 0;font-weight:750}
+.supplier-block{border-top:1px solid var(--hp-border);margin-top:14px}
+.supplier-block .supplier-row{grid-template-columns:1fr .75fr 1fr auto}
+.supplier-help{font-size:12px;color:var(--hp-muted);margin:4px 0 8px;line-height:1.45}
+.price-feedback{grid-column:1/-1;font-size:12px;color:var(--hp-success);margin:0;min-height:0}
+.price-feedback:empty{display:none}.price-feedback.problem{color:var(--hp-alert)}
+.price-detail{display:inline-block;font-size:13px;font-weight:700;text-decoration:underline;margin-top:8px}
+@media(max-width:640px){.supplier-block .supplier-row{grid-template-columns:1fr 1fr}.supplier-row button{grid-column:auto}.price-row .btn{white-space:normal}}

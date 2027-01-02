@@ -142,3 +142,25 @@ test('meeting database RPC is private and uses row locking with optimistic revis
  assert.match(sql,/grant execute on function public.hp_save_meeting.*to service_role/);
  assert.match(sql,/needs_review',true/);
 });
+
+import {validateSupplier,supplierFields} from '../supabase/functions/passion/supplier-validation.js';
+test('the field supplier quote accepts currency/unit/amount only, rejects stale updates and resets exchange rate on currency changes',()=>{
+ const current={tour_id:'orange',supplier_amount:null,supplier_currency:'EUR',cost_unit:'person',updated_at:'2027-01-02T10:00:00+00:00'};
+ const request={tour_id:'orange',supplier_amount:500,supplier_currency:'EGP',cost_unit:'person',updated_at:current.updated_at,additional_eur:123,benchmark_eur:99,fx_units_per_eur:12};
+ const result=validateSupplier(request,current);
+ assert.equal(result.supplier_amount,500);assert.equal(result.fx_units_per_eur,null);assert.equal(result.additional_eur,undefined);assert.equal(result.benchmark_eur,undefined);
+ assert.equal(validateSupplier(request,{...current,supplier_currency:'EGP'}).fx_units_per_eur,undefined);
+ assert.equal(validateSupplier({...request,supplier_currency:'EUR'},current).fx_units_per_eur,1);
+ for(const bad of [{supplier_amount:-1},{supplier_amount:"500"},{supplier_currency:"XYZ"},{cost_unit:"unknown"}])assert.throws(()=>validateSupplier({...request,...bad},current),/invalid_supplier/);
+ assert.throws(()=>validateSupplier({...request,updated_at:'stale'},current),/supplier_conflict/);
+ assert.equal(supplierFields,'tour_id,supplier_amount,supplier_currency,cost_unit,updated_at');
+});
+test('field price cards show a separate private supplier cost beside the public selling price in all three languages',async()=>{
+ for(const lang of ['fr','en','ar']){
+  const b=makeField(lang);await new Promise(r=>setImmediate(r));
+  b.eval("prices=[{tour_id:'orange',amount:26,unit:'person'}];supplierCosts=[{tour_id:'orange',supplier_amount:1000,supplier_currency:'EGP',cost_unit:'person',updated_at:'2027-01-02T10:00:00Z'}];renderPrices()");
+  assert.match(b.el('priceList').innerHTML,/data-price="orange"/);assert.match(b.el('priceList').innerHTML,/data-cost="orange"/);assert.match(b.el('priceList').innerHTML,/value="1000"/);assert.match(b.el('priceList').innerHTML,/value="EGP" selected/);
+  assert.match(b.el('priceList').innerHTML,lang==='en'?/Supplier cost · private/:lang==='fr'?/Coût prestataire · privé/:/تكلفة مقدم الخدمة · خاصة/);
+  assert.match(b.el('priceList').innerHTML,/offers.html\?lang=.*&tour=orange/);
+ }
+});

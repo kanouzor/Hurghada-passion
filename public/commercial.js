@@ -30,7 +30,7 @@ function render(){
 $('search').oninput=$('filter').onchange=render;
 const fields=['supplier_amount','supplier_currency','fx_units_per_eur','cost_unit','additional_eur','benchmark_eur','benchmark_unit','benchmark_name','benchmark_url','benchmark_date','benchmark_note'];
 const number=v=>v===''||v===undefined||v===null?null:Number(v);
-function readForm(){const f=new FormData(form);return {tour_id:editing,supplier_amount:number(f.get('supplier_amount')),supplier_currency:f.get('supplier_currency'),fx_units_per_eur:number(f.get('fx_units_per_eur')),cost_unit:f.get('cost_unit'),additional_eur:number(f.get('additional_eur')),benchmark_eur:number(f.get('benchmark_eur')),benchmark_unit:f.get('benchmark_unit'),benchmark_name:f.get('benchmark_name'),benchmark_url:f.get('benchmark_url'),benchmark_date:f.get('benchmark_date')||null,benchmark_note:f.get('benchmark_note')}}
+function readForm(){const f=new FormData(form);return {tour_id:editing,updated_at:lookup(editing).cost.updated_at,supplier_amount:number(f.get('supplier_amount')),supplier_currency:f.get('supplier_currency'),fx_units_per_eur:number(f.get('fx_units_per_eur')),cost_unit:f.get('cost_unit'),additional_eur:number(f.get('additional_eur')),benchmark_eur:number(f.get('benchmark_eur')),benchmark_unit:f.get('benchmark_unit'),benchmark_name:f.get('benchmark_name'),benchmark_url:f.get('benchmark_url'),benchmark_date:f.get('benchmark_date')||null,benchmark_note:f.get('benchmark_note')}}
 function renderEstimate(){
  const d=readForm(),price=lookup(editing).price;
  $('fxLabel').hidden=d.supplier_currency==='EUR';

@@ -1,5 +1,6 @@
 import {validate} from './validation.js';
 import {validateMeeting} from './meeting-validation.js';
+import {validateSupplier,supplierFields} from './supplier-validation.js';
 import {validateCommercial} from './commercial-validation.js';
 import {validateDraft} from './marketing.js';
 import {identify,offerState,validateOffer,validateReview} from './offer-validation.js';
@@ -62,12 +63,13 @@ Deno.serve(async req=>{
     return json(405,{error:'invalid_method'});
   }
   if(resource==='field'&&method==='GET'){
-    // Only public competitor facts are shared with field staff. Never select supplier costs or owner notes.
-    const [requests,benchmarks]=await Promise.all([
+    // Field may read/write supplier quote, currency and unit; other commercial data stays owner-only.
+    const [requests,benchmarks,supplier_costs]=await Promise.all([
       db('travel_requests?select='+fieldSelect+'&order=arrival.asc&limit=1000'),
-      db('excursion_costs?select=tour_id,benchmark_eur,benchmark_unit,benchmark_name,benchmark_url,benchmark_date&benchmark_eur=not.is.null&order=tour_id').catch(()=>[])
+      db('excursion_costs?select=tour_id,benchmark_eur,benchmark_unit,benchmark_name,benchmark_url,benchmark_date&benchmark_eur=not.is.null&order=tour_id').catch(()=>[]),
+      db('excursion_costs?select='+supplierFields+'&order=tour_id')
     ]);
-    return json(200,{role,requests,benchmarks});
+    return json(200,{role,requests,benchmarks,supplier_costs});
   }
   if(resource==='field'&&method==='PUT'){
     let params;try{params=validateMeeting(await bodyFor(req))}catch(e){return json(400,{error:'invalid_meeting'})}
@@ -80,6 +82,15 @@ Deno.serve(async req=>{
     if(!uuid.test(b.id||''))return json(400,{error:'Référence invalide.'});
     const rows=await db('travel_requests?id=eq.'+b.id+'&select='+fieldSelect,'PATCH',{hotel:limit(b.hotel,160),hotel_room:limit(b.hotel_room,30),phone:limit(b.phone,40)});
     return rows.length?json(200,{request:rows[0]}):json(404,{error:'Dossier introuvable.'});
+  }
+  if(resource==='prices'&&method==='PUT'){
+    let b;try{b=await bodyFor(req)}catch{return json(400,{error:'invalid_supplier'})}
+    if(!priceIds.has(b?.tour_id))return json(400,{error:'invalid_supplier'});
+    const found=await db('excursion_costs?tour_id=eq.'+b.tour_id+'&select='+supplierFields+'&limit=1');
+    if(!found.length)return json(404,{error:'not_found'});
+    let clean;try{clean=validateSupplier(b,found[0])}catch(e){return json(e.message==='supplier_conflict'?409:400,{error:e.message})}
+    const rows=await db('excursion_costs?tour_id=eq.'+b.tour_id+'&updated_at=eq.'+encodeURIComponent(found[0].updated_at)+'&select='+supplierFields,'PATCH',clean);
+    return rows.length?json(200,{supplier_cost:rows[0]}):json(409,{error:'supplier_conflict'});
   }
   if(resource==='prices'&&method==='PATCH'){
     let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
@@ -126,8 +137,9 @@ Deno.serve(async req=>{
     }
     if(method==='PATCH'){
       let b,clean;try{b=await bodyFor(req);clean=validateCommercial(b)}catch(e){return json(400,{error:e.message})}
-      const rows=await db('excursion_costs?tour_id=eq.'+b.tour_id,'PATCH',clean);
-      return rows.length?json(200,{cost:rows[0]}):json(404,{error:'Activité introuvable.'});
+      if(typeof b.updated_at!=='string'||!Number.isFinite(Date.parse(b.updated_at)))return json(409,{error:'Actualise Commercial avant de modifier les coûts.'});
+      const rows=await db('excursion_costs?tour_id=eq.'+b.tour_id+'&updated_at=eq.'+encodeURIComponent(b.updated_at),'PATCH',clean);
+      return rows.length?json(200,{cost:rows[0]}):json(409,{error:'Le coût a été modifié. Ferme et actualise avant de réessayer.'});
     }
   }
   if(resource==='requests'){
