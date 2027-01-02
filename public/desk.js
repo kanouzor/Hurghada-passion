@@ -55,9 +55,37 @@ let proposalId='',proposalDirty=false,proposalBusy=false;
 const proposalMessage=(text,err=false)=>{$('proposalStatus').textContent=tr(text);$('proposalStatus').classList.toggle('error',err)};
 async function proposalApi(method,body){const r=await fetch('/api/proposal',{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||tr('Erreur serveur'));return j}
 function hideProposalLink(){$('proposalResult').hidden=true;$('proposalLink').value='';$('openProposal').removeAttribute('href');$('sendProposal').removeAttribute('href')}
-async function initProposal(r){proposalId=live&&authenticated&&r.id?r.id:'';proposalDirty=false;$('proposalTools').hidden=!proposalId;hideProposalLink();$('proposalNote').value='';$('revokeProposal').hidden=true;$('createProposal').disabled=!proposalId||!(Number(r.amount)>0)||['Annulée','Terminée'].includes(r.status);if(!proposalId)return;proposalMessage($('createProposal').disabled?'Enregistre d’abord un montant proposé et un dossier actif.':'Le lien est privé, valable 14 jours, et en lecture seule.');let id=proposalId;try{const p=await proposalApi('PATCH',{request_id:id,action:'status'});if(id!==proposalId)return;$('revokeProposal').hidden=!p.active;if(p.active&&!proposalDirty)proposalMessage('Un lien actif existe. Le générer à nouveau le remplacera.')}catch{if(id===proposalId)proposalMessage('Impossible de vérifier le lien existant.',true)}}
-form.addEventListener('input',e=>{if(!proposalId||e.target.closest('#proposalTools,#waContact'))return;proposalDirty=true;$('createProposal').disabled=true;hideProposalLink();proposalMessage('Enregistre tes modifications puis rouvre le dossier pour générer la proposition.')});
-$('createProposal').onclick=async()=>{if(proposalBusy||proposalDirty||!proposalId)return;const id=proposalId;proposalBusy=true;$('createProposal').disabled=true;try{const lang=$('proposalLang').value,reply=await proposalApi('PUT',{request_id:id,lang,message:$('proposalNote').value});if(id!==proposalId)return;const link=location.origin+'/proposal.html#'+reply.token;$('proposalLink').value=link;$('openProposal').href=link;$('proposalResult').hidden=false;$('revokeProposal').hidden=false;const r=data.find(x=>x.id===id),phone=normalizePhone(r?.phone),valid=/^\+\d{7,15}$/.test(phone);$('sendProposal').hidden=!valid;if(valid){const msg=lang==='en'?'Hello! Here is your personalised Hurghada Passion holiday proposal: ':'Bonjour ! Voici votre proposition personnalisée Hurghada Passion : ';$('sendProposal').href='https://wa.me/'+phone.slice(1)+'?text='+encodeURIComponent(msg+link+(lang==='en'?' — please reply if you want to discuss or confirm the details.':' — répondez-nous pour en discuter et confirmer les détails.'))}proposalMessage('Lien créé. Copie-le maintenant ou ouvre WhatsApp.')}catch(err){proposalMessage(err.message,true)}finally{proposalBusy=false;if(id===proposalId)$('createProposal').disabled=proposalDirty}};
+let shareIsCarnet=false;
+async function initProposal(r){
+ proposalId=live&&authenticated&&r.id?r.id:'';proposalDirty=false;shareIsCarnet=r.status==='Confirmée';$('proposalTools').hidden=!proposalId;hideProposalLink();$('proposalNote').value='';$('revokeProposal').hidden=true;
+ const en=locale==='en-GB';
+ $('shareHeading').textContent=shareIsCarnet?(en?'Private holiday plan':'Carnet de séjour privé'):(en?'Private holiday proposal':'Proposition privée de séjour');
+ $('shareHelp').textContent=shareIsCarnet?(en?'One link for the guest. Confirmed meeting details update automatically on refresh. Changing dates, activities, travellers or price requires a new link.':'Un lien pour le client. Les rendez-vous confirmés s’actualisent à l’ouverture ou à l’actualisation. Si les dates, activités, voyageurs ou le prix changent, génère un nouveau lien.'):(en?'Uses the last saved programme and price. Any change to dates, travellers, activities or price revokes the existing link.':'Utilise le dernier programme et montant enregistrés. Toute modification des dates, voyageurs, activités ou du prix révoque le lien.');
+ $('createProposal').textContent=shareIsCarnet?(en?'Generate holiday plan':'Générer le carnet'):(en?'Generate private link':'Générer le lien privé');
+ $('createProposal').disabled=!proposalId||(!shareIsCarnet&&!(Number(r.amount)>0))||['Annulée','Terminée'].includes(r.status)||r.departure<datePlus(0);
+ if(!proposalId)return;
+ proposalMessage($('createProposal').disabled?'Enregistre d’abord un montant proposé et un dossier actif.':shareIsCarnet?'Carnet valable jusqu’à la fin du séjour. Le lien remplace l’ancien.':'Le lien est privé, valable 14 jours, et en lecture seule.');
+ let id=proposalId;try{const p=await proposalApi('PATCH',{request_id:id,action:'status'});if(id!==proposalId)return;$('revokeProposal').hidden=!p.active;if(p.active&&!proposalDirty)proposalMessage('Un lien actif existe. Le générer à nouveau le remplacera.')}catch{if(id===proposalId)proposalMessage('Impossible de vérifier le lien existant.',true)}
+}
+form.addEventListener('input',e=>{if(!proposalId||e.target.closest('#proposalTools,#waContact'))return;proposalDirty=true;$('createProposal').disabled=true;hideProposalLink();proposalMessage('Enregistre tes modifications puis rouvre le dossier pour générer le lien.')});
+$('createProposal').onclick=async()=>{
+ if(proposalBusy||proposalDirty||!proposalId||$('createProposal').disabled)return;
+ const id=proposalId,expectedCarnet=shareIsCarnet;proposalBusy=true;$('createProposal').disabled=true;
+ try{
+  const lang=$('proposalLang').value,reply=await proposalApi('PUT',{request_id:id,lang,message:$('proposalNote').value,expected_kind:expectedCarnet?'carnet':'proposal'});
+  if(id!==proposalId)return;
+  const carnet=reply.kind==='carnet';
+  if(carnet!==expectedCarnet){proposalMessage('Le statut du séjour a changé. Rouvre le dossier avant de partager.',true);return}
+  const link=location.origin+'/proposal.html#'+reply.token;$('proposalLink').value=link;$('openProposal').href=link;$('proposalResult').hidden=false;$('revokeProposal').hidden=false;
+  const r=data.find(x=>x.id===id),phone=normalizePhone(r?.phone),valid=/^\+\d{7,15}$/.test(phone);$('sendProposal').hidden=!valid;
+  if(valid){
+   const msg=carnet?(lang==='en'?'Hello! Here is your Hurghada Passion holiday plan: ':'Bonjour ! Voici votre carnet de séjour Hurghada Passion : '):(lang==='en'?'Hello! Here is your personalised Hurghada Passion holiday proposal: ':'Bonjour ! Voici votre proposition personnalisée Hurghada Passion : ');
+   const tail=carnet?(lang==='en'?' — your confirmed meeting details will be updated here. We’re here if you need anything!':' — retrouvez ici vos rendez-vous. On reste là pour vous pendant votre séjour !'):(lang==='en'?' — please reply if you want to discuss or confirm the details.':' — répondez-nous pour en discuter et confirmer les détails.');
+   $('sendProposal').href='https://wa.me/'+phone.slice(1)+'?text='+encodeURIComponent(msg+link+tail)
+  }
+  proposalMessage('Lien créé. Copie-le maintenant ou ouvre WhatsApp.')
+ }catch(err){proposalMessage(err.message,true)}finally{proposalBusy=false;if(id===proposalId)$('createProposal').disabled=proposalDirty}
+};
 $('revokeProposal').onclick=async()=>{if(proposalBusy||!proposalId)return;const id=proposalId;proposalBusy=true;$('revokeProposal').disabled=true;try{await proposalApi('PATCH',{request_id:id,action:'revoke'});if(id!==proposalId)return;hideProposalLink();$('revokeProposal').hidden=true;proposalMessage('Lien révoqué. Il ne fonctionne plus.')}catch(err){proposalMessage(err.message,true)}finally{proposalBusy=false;$('revokeProposal').disabled=false}};
 $('copyProposal').onclick=async()=>{const value=$('proposalLink').value;if(!value)return;try{await navigator.clipboard.writeText(value);proposalMessage('Lien copié.')}catch{$('proposalLink').focus();$('proposalLink').select();proposalMessage('Sélectionne et copie le lien.')}};
 function renderDeskMeetings(r){

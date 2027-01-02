@@ -1,6 +1,10 @@
 /* Locale-specific display labels; request types, activity IDs and statuses remain canonical. */
 const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
 const EN = {
+ 'Carnet valable jusqu’à la fin du séjour. Le lien remplace l’ancien.':'Holiday plan valid through the end of the stay. The link replaces the previous one.',
+ 'Enregistre tes modifications puis rouvre le dossier pour générer le lien.':'Save your changes, then reopen the request to generate the link.',
+ 'Le statut du séjour a changé. Rouvre le dossier avant de partager.':'The stay status changed. Reopen the request before sharing.',
+ 'Le carnet nécessite un séjour confirmé et non terminé.':'The holiday plan requires a confirmed, current or upcoming stay.',
  'Renseignez vos dates de séjour pour choisir un jour.':'Enter your holiday dates to choose a day.',
  'Les jours hors séjour ont été retirés.':'Days outside your holiday have been removed.',
  'Vos jours souhaités seront transmis comme préférences, pas comme dates confirmées.':'Your preferred days are shared as preferences, not as confirmed dates.',

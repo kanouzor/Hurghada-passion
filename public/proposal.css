@@ -5,3 +5,25 @@
 .proposal-demo{padding:10px 14px;background:#fff2d6;color:#80501f;border:1px solid #e8c788;border-radius:8px;margin:18px 0 -12px;font-size:13px;font-weight:700}
 
 .proposal-body{background:var(--hp-ivory)}
+/* The on-trip view is deliberately compact: programme first, no price or sales hero. */
+.is-carnet .proposal-hero{grid-template-columns:1fr}
+.is-carnet .proposal-hero-text{padding:25px 30px}
+.is-carnet .proposal-hero h1{font-size:clamp(28px,4vw,42px)}
+.is-carnet .proposal-hero-img{display:none}
+.is-carnet .proposal-facts{margin-top:16px}
+.carnet-edge{background:#edf3e9;border:1px solid #dce5dc;border-radius:10px;padding:14px 18px}
+.carnet-edge small{color:#567462;font-size:12px;font-weight:650}
+.carnet-edge h3{margin:4px 0;font-size:17px}
+.carnet-edge p{font-size:13px;color:#425b4d;margin:0}
+.carnet-trip div{min-width:0}
+.carnet-meeting{display:flex;flex-direction:column;gap:3px;border-top:1px solid #dce5dc;margin-top:8px;padding:8px 0 0!important;overflow-wrap:anywhere}
+.carnet-meeting span{font-size:12px;color:#346849;font-weight:700}
+.carnet-meeting strong{font-size:23px;line-height:1.15;color:#15373a}
+.carnet-meeting p{color:#425b4d;font-size:14px}
+.carnet-pending{margin-top:7px!important;color:#8a621b!important;font-weight:600}
+.carnet-support h2{font-size:27px;line-height:1.15;letter-spacing:-.02em}
+.carnet-support>p{font-size:14px;line-height:1.6}
+.carnet-support #refreshCarnet{margin-top:14px}
+#carnetStatus{font-size:12px;color:#526c60}
+@media(max-width:720px){.is-carnet .proposal-hero-text{padding:20px}.is-carnet .proposal-grid{margin:20px 0}.carnet-trip{grid-template-columns:76px 1fr}.carnet-trip img{height:100%;min-height:95px}.carnet-support{position:static}}
+@media print{#refreshCarnet{display:none!important}.carnet-edge{break-inside:avoid;margin:8px 0}}

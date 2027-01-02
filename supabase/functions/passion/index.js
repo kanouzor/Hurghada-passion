@@ -3,7 +3,7 @@ import {validateMeeting} from './meeting-validation.js';
 import {validateCommercial} from './commercial-validation.js';
 import {validateDraft} from './marketing.js';
 import {identify,offerState,validateOffer,validateReview} from './offer-validation.js';
-import {proposalToken,createToken,hashToken,snapshot,expiryDate} from './proposal.js';
+import {proposalToken,createToken,hashToken,snapshot,expiryDate,carnetSnapshot,carnetExpiry,carnetView} from './proposal.js';
 const url=Deno.env.get('SUPABASE_URL');
 const legacy=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 let secret;
@@ -34,8 +34,10 @@ Deno.serve(async req=>{
     let b;try{b=await bodyFor(req)}catch{return json(404,{error:'Lien indisponible.'})}
     if(!proposalToken(b.token))return json(404,{error:'Lien indisponible.'});
     const hash=await hashToken(b.token),now=encodeURIComponent(new Date().toISOString());
-    const rows=await db('proposal_links?select=payload,expires_at&token_hash=eq.'+hash+'&revoked=is.false&expires_at=gt.'+now+'&limit=1');
-    return rows.length?json(200,{proposal:rows[0].payload,expires_at:rows[0].expires_at}):json(404,{error:'Lien indisponible.'});
+    const rows=await db('proposal_links?select=payload,expires_at,travel_requests(status,arrival,departure,adults,children,style,tours,schedule,meeting_details)&token_hash=eq.'+hash+'&revoked=is.false&expires_at=gt.'+now+'&limit=1');
+    if(!rows.length)return json(404,{error:'Lien indisponible.'});
+    const link=rows[0],proposal=link.payload?.kind==='carnet'?carnetView(link.travel_requests,link.payload):link.payload;
+    return proposal?json(200,{proposal,expires_at:link.expires_at}):json(404,{error:'Lien indisponible.'});
   }
   const role=await roleFor(req);if(!role)return json(401,{error:'Code d’accès incorrect.'});
   if(resource==='offers'){
@@ -92,10 +94,12 @@ Deno.serve(async req=>{
     if(method==='PUT'){
       const rows=await db('travel_requests?select=arrival,departure,adults,children,tours,schedule,style,amount,status&id=eq.'+b.request_id+'&limit=1');
       if(!rows.length)return json(404,{error:'Dossier introuvable.'});
-      const now=new Date();let proposal;try{proposal=snapshot(rows[0],b,now)}catch(e){return json(400,{error:e.message})}
-      const token=createToken(),expires_at=expiryDate(now);
+      const now=new Date(),confirmed=rows[0].status==='Confirmée';let proposal;
+      if(b.expected_kind&&b.expected_kind!==(confirmed?'carnet':'proposal'))return json(409,{error:'Le statut du séjour a changé. Rouvre le dossier avant de partager.'});
+      try{proposal=confirmed?carnetSnapshot(rows[0],b,now):snapshot(rows[0],b,now)}catch(e){return json(400,{error:e.message})}
+      const token=createToken(),expires_at=confirmed?carnetExpiry(rows[0].departure):expiryDate(now);
       await db('proposal_links?on_conflict=request_id','POST',{request_id:b.request_id,token_hash:await hashToken(token),payload:proposal,created_at:now.toISOString(),expires_at,revoked:false},'resolution=merge-duplicates,return=representation');
-      return json(201,{token,expires_at});
+      return json(201,{token,expires_at,kind:confirmed?'carnet':'proposal'});
     }
     if(method==='PATCH'){
       if(b.action==='status'){const rows=await db('proposal_links?select=created_at,expires_at,revoked&request_id=eq.'+b.request_id+'&limit=1');return json(200,{active:!!(rows.length&&!rows[0].revoked&&Date.parse(rows[0].expires_at)>Date.now()),expires_at:rows[0]?.expires_at||null})}
