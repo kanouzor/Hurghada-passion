@@ -97,3 +97,48 @@ test('daily dashboard renders FR, EN and Arabic, opens editable unsent WhatsApp 
   b.eval("dayOffset=1;renderDay()");assert.match(b.el('dayList').innerHTML,lang==='ar'?/مفيش رحلة متسجلة/:lang==='en'?/No activity scheduled/:/Aucune sortie datée/);
  }
 });
+
+import {validateMeeting} from '../supabase/functions/passion/meeting-validation.js';
+test('appointment validation allows only private operational fields and valid confirmed meetings',()=>{
+ const valid={id:'00000000-0000-0000-0000-000000000001',event:'arrival',day:d,revision:0,meeting_time:'09:45',meeting_point:' Hotel lobby ',flight_number:'TEST123',flight_time:'08:15',instructions:'Private note',confirmed:true,unexpected:'do not persist'};
+ const result=validateMeeting(valid);
+ assert.equal(result.p_details.meeting_point,'Hotel lobby');
+ assert.equal(result.p_details.unexpected,undefined);
+ for(const bad of [{meeting_time:'24:00'},{day:'2099-02-31'},{event:'tour:conseil'},{revision:'0'},{meeting_point:' '},{event:'tour:orange'},{confirmed:'true'}])assert.throws(()=>validateMeeting({...valid,...bad}),/invalid_meeting/);
+ assert.equal(validateMeeting({...valid,event:'tour:orange',flight_number:'',flight_time:''}).p_event,'tour:orange');
+});
+test('appointments are attached to current confirmed events and only public meeting facts enter manual messages',()=>{
+ const guest=g('test',{tours:['arrivee','orange'],schedule:{arrivee:d,orange:'2099-01-04'},meeting_details:{arrival:{day:d,revision:1,meeting_time:'09:45',meeting_point:'Hotel lobby',confirmed:true,instructions:'PRIVATE',flight_number:'TEST123'}}});
+ let events=ops.guestEvents(guest,['arrivee','orange']);assert.deepEqual(events.map(ops.eventKey),['arrival','tour:orange','departure']);
+ assert.match(ops.draft(events[0],'en',{}),/09:45 — Hotel lobby/);
+ assert.doesNotMatch(ops.draft(events[0],'en',{}),/PRIVATE|TEST123/);
+ guest.meeting_details.arrival.needs_review=true;
+ assert.equal(ops.currentMeeting(events[0]),null);
+ assert.doesNotMatch(ops.draft(events[0],'fr',{}),/09:45|Hotel lobby/);
+ guest.meeting_details.arrival.needs_review=false;guest.meeting_details.arrival.day='2099-01-02';
+ assert.equal(ops.currentMeeting(events[0]),null);
+ assert.deepEqual(ops.guestEvents({...guest,status:'Annulée'},['arrivee','orange']),[]);
+});
+test('meeting modal handles future appointments and stale confirmation in all field languages',async()=>{
+ for(const lang of ['fr','en','ar']){
+  const b=makeField(lang);await new Promise(r=>setImmediate(r));
+  const form=b.el('meetingForm');form.elements=Object.fromEntries(['meeting_time','meeting_point','flight_number','flight_time','instructions','confirmed'].map(k=>[k,{value:'',checked:false}]));form.reset=()=>{};
+  b.eval("guests=[{id:'one',name:'TEST',status:'Confirmée',tours:['orange'],schedule:{orange:egyptDate(2)},arrival:egyptDate(),departure:egyptDate(3),adults:2,children:0,meeting_details:{arrival:{day:egyptDate(),revision:1,meeting_time:'09:45',meeting_point:'Lobby',flight_number:'TEST123',confirmed:true}}}];openMeeting(guests[0],'arrival')");
+  assert.equal(form.elements.meeting_time.value,'09:45');assert.equal(form.elements.confirmed.checked,true);
+  b.eval("guests[0].meeting_details.arrival.needs_review=true;fillMeeting()");
+  assert.equal(form.elements.confirmed.checked,false);
+  assert.ok(b.el('meetingAlert').textContent);
+  b.el('meetingEvent').value='tour:orange';b.eval('fillMeeting()');
+  assert.equal(form.elements.flight_number.value,'');
+  assert.equal(b.el('flightFields').hidden,true);
+  b.eval('clearMeeting()');assert.equal(b.el('meetingDialog').open,false);
+ }
+});
+test('meeting database RPC is private and uses row locking with optimistic revisions',()=>{
+ const sql=readFileSync(new URL('../db/meeting-details.sql',import.meta.url),'utf8');
+ assert.match(sql,/security invoker set search_path=''/);
+ assert.match(sql,/for update/);
+ assert.match(sql,/revoke all on function public.hp_save_meeting.*from public,anon,authenticated,service_role/);
+ assert.match(sql,/grant execute on function public.hp_save_meeting.*to service_role/);
+ assert.match(sql,/needs_review',true/);
+});

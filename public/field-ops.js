@@ -19,6 +19,18 @@
   for(const rows of Object.values(output))rows.sort((a,b)=>String(a.g.name||'').localeCompare(String(b.g.name||''))||String(a.id||'').localeCompare(String(b.id||'')));
   return output;
  }
+ function eventKey(event){return event.kind==='trip'?'tour:'+event.id:['arrival','departure'].includes(event.kind)?event.kind:null}
+ function guestEvents(g,allowed){
+  if(g.status!=='Confirmée'||!validDate(g.arrival)||!validDate(g.departure)||g.arrival>=g.departure)return [];
+  const dates=[...new Set([g.arrival,g.departure,...Object.values(g.schedule||{}).filter(validDate)])];
+  return dates.sort().flatMap(day=>{const p=plan([g],day,allowed);return [...p.arrivals,...p.trips,...p.departures]});
+ }
+ function meeting(event){
+  const key=eventKey(event);return key&&event.g.meeting_details?.[key]||null;
+ }
+ function currentMeeting(event){
+  const m=meeting(event);return m&&m.day===event.day&&!m.needs_review?m:null;
+ }
  function draft(event,lang,names,sender='Mina'){
   const en=lang==='en',name=String(event.g.name||'').trim().split(/\s+/)[0],hello=en?'Hello'+(name?' '+name:'')+'! This is '+sender+' from Hurghada Passion.':'Bonjour'+(name?' '+name:'')+' ! C’est '+sender+' de Hurghada Passion.';
   const date=new Date(event.day+'T12:00:00Z').toLocaleDateString(en?'en-GB':'fr-FR',{day:'numeric',month:'long',timeZone:'UTC'});
@@ -31,8 +43,10 @@
    body=en?'A quick reminder: '+activity+' is scheduled for '+date+'. Let’s confirm the meeting time and place together if we haven’t already. I’m here if you have any questions!':'Petit rappel : '+activity+' est prévu le '+date+'. Si ce n’est pas encore fait, on confirme ensemble l’heure et le point de rendez-vous. Je reste à votre disposition !';
   }else if(event.kind==='departure')body=en?'Your stay ends on '+date+'. I hope you’ve enjoyed Hurghada! If you need help arranging your journey to the airport, please let me know.':'Votre séjour se termine le '+date+'. J’espère que vous avez bien profité de Hurghada ! Si vous avez besoin d’aide pour organiser votre trajet vers l’aéroport, dites-le-moi.';
   else body=en?'Just checking in: I hope you’re enjoying your stay! Even on a day without an excursion, we’re here if you need a local tip, help or transport.':'Un petit message pour prendre de vos nouvelles : j’espère que vous profitez bien de vos vacances ! Même sans excursion ce jour-là, on est là si vous avez besoin d’un conseil, d’aide ou d’un trajet.';
+  const m=currentMeeting(event);
+  if(m?.confirmed&&m.meeting_time&&m.meeting_point)body+=(en?' Confirmed meeting: ':' Rendez-vous confirmé : ')+m.meeting_time+' — '+m.meeting_point+(en?' (Egypt local time).':' (heure locale en Égypte).');
   return hello+' '+body;
  }
  const canWhatsApp=phone=>/^\+\d{7,15}$/.test(phone);
- root.HP_FIELD_OPS=Object.freeze({plan,draft,canWhatsApp});
+ root.HP_FIELD_OPS=Object.freeze({plan,draft,canWhatsApp,eventKey,guestEvents,meeting,currentMeeting});
 })(typeof window==='undefined'?globalThis:window);

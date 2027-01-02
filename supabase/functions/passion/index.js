@@ -1,4 +1,5 @@
 import {validate} from './validation.js';
+import {validateMeeting} from './meeting-validation.js';
 import {validateCommercial} from './commercial-validation.js';
 import {validateDraft} from './marketing.js';
 import {identify,offerState,validateOffer,validateReview} from './offer-validation.js';
@@ -11,7 +12,7 @@ const dbKey=secret||legacy;
 const baseHeaders={apikey:dbKey,'Content-Type':'application/json',...(secret?{}:{Authorization:'Bearer '+legacy})};
 const priceIds=new Set(['orange','dolphin','safari','louxor','caire','prive','mahmya','giftun','abu','ozirea','speedboat','quad','buggy','montgolfiere','ville','spa','taxi','arrivee']);
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-const fieldSelect='id,name,phone,hotel,hotel_room,arrival,departure,adults,children,tours,schedule,status';
+const fieldSelect='id,name,phone,hotel,hotel_room,arrival,departure,adults,children,tours,schedule,status,meeting_details';
 function json(status,body){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 async function db(path,method='GET',body,prefer='return=representation'){const r=await fetch(url+'/rest/v1/'+path,{method,headers:{...baseHeaders,Prefer:prefer},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!r.ok){console.error('Database operation status '+r.status);throw Error('Database operation failed.')}return await r.json()}
 async function roleFor(req){const token=req.headers.get('x-hp-access')||'';if(!/^[A-Za-z0-9_-]{24,64}$/.test(token))return null;const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');const rows=await db('team_access?select=role&enabled=eq.true&token_hash=eq.'+hash+'&limit=1');return rows[0]?.role||null}
@@ -65,6 +66,12 @@ Deno.serve(async req=>{
       db('excursion_costs?select=tour_id,benchmark_eur,benchmark_unit,benchmark_name,benchmark_url,benchmark_date&benchmark_eur=not.is.null&order=tour_id').catch(()=>[])
     ]);
     return json(200,{role,requests,benchmarks});
+  }
+  if(resource==='field'&&method==='PUT'){
+    let params;try{params=validateMeeting(await bodyFor(req))}catch(e){return json(400,{error:'invalid_meeting'})}
+    const result=await db('rpc/hp_save_meeting','POST',params);
+    if(result.error)return json(result.error==='meeting_conflict'?409:result.error==='not_found'?404:400,{error:result.error});
+    return json(200,{meetings:result.meetings});
   }
   if(resource==='field'&&method==='PATCH'){
     let b;try{b=await bodyFor(req)}catch(e){return json(400,{error:e.message})}
