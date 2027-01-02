@@ -55,7 +55,7 @@ function checkStage(){if(step===0&&!selected.size){$('error').textContent=tr('Ch
 $('filters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;refresh()}});$('cards').addEventListener('click',e=>{let a=e.target.closest('[data-add]'),d=e.target.closest('[data-detail]'),c=e.target.closest('[data-compare]');if(a)toggle(a.dataset.add);else if(d)openDetail(d.dataset.detail);else if(c)toggleCompare(c.dataset.compare)});$('picker').addEventListener('click',e=>{let b=e.target.closest('[data-pick]');if(b)toggle(b.dataset.pick)});$('search').addEventListener('input',renderCards);
 
 const interests={sea:'orange',desert:'safari',culture:'louxor',private:'speedboat',local:'ville'};
-document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{const t=tours.find(x=>x.id===interests[a.dataset.interest]);if(t){filter=t.cat;$('search').value='';refresh()}}));
+document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(a.dataset.interest==='all'){filter=tr('Toutes');$('search').value='';refresh();return}const t=tours.find(x=>x.id===interests[a.dataset.interest]);if(t){filter=t.cat;$('search').value='';refresh()}}));
 document.querySelectorAll('[data-open-tour]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openDetail(a.dataset.openTour)}));
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{for(const id of b.dataset.set.split(',')){if(tours.some(x=>x.id===id))selected.add(id)}refresh();openTrip()});
 // Links from travel guides may open a known excursion or filter a category; never add a booking choice.
