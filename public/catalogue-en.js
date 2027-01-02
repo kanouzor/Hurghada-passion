@@ -19,3 +19,5 @@ window.HP_TOURS = [
 {id:'arrivee',name:'Airport welcome & transfer',cat:'Services',duration:'On arrival',pic:9,tag:'Peace of mind',desc:'Mina welcomes you, takes you to your hotel and helps with a SIM card and local recommendations.'},
 {id:'conseil',name:'Help me choose',cat:'Services',duration:'Tailor-made',pic:5,tag:'Advice',desc:'A question, help on the ground or ideas for your outings? Florian and Mina are here to help.'}
 ];
+
+window.HP_TOUR_NAMES=window.HP_TOUR_NAMES||{};window.HP_TOUR_NAMES.en=Object.fromEntries(window.HP_TOURS.map(t=>[t.id,t.name]));

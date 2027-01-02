@@ -19,3 +19,5 @@ window.HP_TOURS = [
 {id:'arrivee',name:'Accueil & transfert aéroport',cat:'Services',duration:'À l’arrivée',pic:9,tag:'Sérénité',desc:'Mina vous accueille, vous emmène à l’hôtel et vous aide à trouver une carte SIM et de bonnes adresses locales.'},
 {id:'conseil',name:'Aidez-moi à choisir',cat:'Services',duration:'Sur mesure',pic:5,tag:'Conseil',desc:'Une question, un besoin sur place ou envie de préparer vos sorties ? Florian et Mina sont là pour vous aider.'}
 ];
+
+window.HP_TOUR_NAMES=window.HP_TOUR_NAMES||{};window.HP_TOUR_NAMES.fr=Object.fromEntries(window.HP_TOURS.map(t=>[t.id,t.name]));

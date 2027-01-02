@@ -13,13 +13,14 @@ Object.assign(copy,{agenda:['Schedule','Planning'],agendaTitle:['Upcoming confir
 Object.assign(copy,{offersLink:['Verify excursions ↗','Vérifier les excursions ↗']});
 Object.assign(copy,{syncAt:['Updated at','Actualisé à'],syncOffline:['Offline · data may be out of date','Hors ligne · données à actualiser']});
 Object.assign(copy,{benchmark:['Competitor reference · from','Repère concurrent · dès'],benchmarkUnknown:['Unit unverified','Unité à vérifier'],benchmarkCaution:['Compare the package before setting your price.','Comparer la formule avant de fixer ton prix.']});
+Object.assign(copy,{dayTab:['Today','Aujourd’hui'],dayTitle:['On the ground','Sur le terrain'],dayHelp:['Confirmed holidays and scheduled services, in local Egyptian time.','Séjours confirmés et prestations datées, heure locale égyptienne.'],arrivals:['Arrivals','Arrivées'],departures:['Departures','Départs'],dayTrips:['Trips & services','Sorties & services'],dayStaying:['Free day','Journée libre'],arrivalPlanned:['Airport welcome is on the schedule. Confirm flight number and meeting time.','Accueil aéroport au planning. Confirme le vol et le rendez-vous.'],arrivalVerify:['Airport welcome requested; its date needs checking.','Accueil aéroport demandé ; jour à vérifier.'],arrivalNone:['Holiday arrival date, not a transfer booking.','Arrivée du séjour, pas un transfert réservé.'],departureNote:['Holiday departure date, not a transfer booking.','Départ du séjour, pas un transfert réservé.'],stayNote:['No activity scheduled for this day. Stay available if they need help.','Aucune sortie datée ce jour. Reste disponible si besoin.'],tripNote:['Confirmed, dated service. Confirm the meeting time and place.','Prestation confirmée et datée. Confirme l’heure et le rendez-vous.'],dayEmpty:['No confirmed dates or guests for this day.','Aucun séjour confirmé ni départ prévu ce jour.'],seeWeek:['See the 7-day schedule →','Voir le planning sur 7 jours →'],prepareDraft:['Prepare message','Préparer un message'],draftTitle:['Prepare a message','Préparer un message'],draftLanguage:['Guest language','Langue du voyageur'],draftText:['Message','Message'],draftHelp:['Review and edit before sending. WhatsApp opens a draft only; nothing is sent automatically.','Relis et modifie si besoin. WhatsApp ouvre seulement un brouillon ; aucun envoi automatique.'],copyDraft:['Copy message','Copier le message'],openDraftWA:['Open WhatsApp ↗','Ouvrir WhatsApp ↗'],draftCopied:['Message copied.','Message copié.'],draftCopyFail:['Select and copy the message.','Sélectionne et copie le message.'],draftNoPhone:['No valid international phone number. Copy the message or edit the guest’s phone number.','Pas de numéro international valide. Copie le message ou modifie le numéro du voyageur.']});
 const t=k=>(ar?window.HP_FIELD_AR[k]:copy[k]?.[en?0:1])||k;
 document.documentElement.lang=ar?'ar-EG':lang;document.documentElement.dir=ar?'rtl':'ltr';
 document.querySelectorAll('[data-copy]').forEach(x=>x.textContent=t(x.dataset.copy));
 const $=id=>document.getElementById(id);
 $('language').value=lang;$('language').setAttribute('aria-label',t('language'));$('language').onchange=()=>{location.search='?lang='+$('language').value};
 if(ar)$('fieldManifest').href='/manifest-field-ar.json';
-$('closeGuest').setAttribute('aria-label',t('close'));$('refreshAll').setAttribute('aria-label',t('refresh'));
+$('closeGuest').setAttribute('aria-label',t('close'));$('closeDraft').setAttribute('aria-label',t('close'));$('refreshAll').setAttribute('aria-label',t('refresh'));
 $('ownerLink').href=lang==='fr'?'/desk.html':'/desk-en.html';
 $('offersLink').href='/offers.html?lang='+lang;
 $('accessCode').placeholder=t('codePlaceholder');
@@ -27,20 +28,21 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=v=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(Number(v));
 const date=d=>d?new Date(d+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short'}):'—';
 const statuses={'Confirmée':'confirmed','Nouvelle':'new','Proposition envoyée':'proposal','Terminée':'completed','Annulée':'cancelled'};
-let token='',role='',prices=[],guests=[],benchmarks=[],tours=window.HP_TOURS,upcoming=true,currentTab='prices',refreshBusy=false;
+let token='',role='',prices=[],guests=[],benchmarks=[],tours=window.HP_TOURS,upcoming=true,currentTab='day',refreshBusy=false,dayOffset=0,dayEvents=[],draftEvent=null,draftVariants={},draftLang='';
+const ops=window.HP_FIELD_OPS;
 const sessionKey='hp-field-access';
 const request=async(path,method='GET',body)=>{const res=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store'});const x=await res.json();if(!res.ok)throw Error(x.error||'Connection failed');return x};
 const message=(txt,problem=false)=>{$('fieldMessage').textContent=txt;$('fieldMessage').classList.toggle('problem',problem)};
 function syncLabel(failed=false){$('syncStatus').textContent=failed?t('syncOffline'):t('syncAt')+' '+new Date().toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});$('connection').classList.toggle('offline',failed)}
-async function refresh(){const access=token;let [p,c]=await Promise.all([request('prices'),request('field')]);if(access!==token)return;prices=p.prices;guests=c.requests;benchmarks=Array.isArray(c.benchmarks)?c.benchmarks:[];role=c.role;$('greeting').textContent=t(role==='owner'?'ownerHello':'hello');renderPrices();renderGuests();renderAgenda();syncLabel()}
-async function syncField(){if(!token||!role||currentTab==='prices'||refreshBusy||$('guestDialog').open||document.hidden)return;let access=token;refreshBusy=true;try{const c=await request('field');if(access!==token||$('guestDialog').open||currentTab==='prices')return;guests=c.requests;renderGuests();renderAgenda();syncLabel()}catch{if(access===token)syncLabel(true)}finally{refreshBusy=false}}
+async function refresh(){const access=token;let [p,c]=await Promise.all([request('prices'),request('field')]);if(access!==token)return;prices=p.prices;guests=c.requests;benchmarks=Array.isArray(c.benchmarks)?c.benchmarks:[];role=c.role;$('greeting').textContent=t(role==='owner'?'ownerHello':'hello');renderPrices();renderGuests();renderAgenda();renderDay();syncLabel()}
+async function syncField(){if(!token||!role||currentTab==='prices'||refreshBusy||$('guestDialog').open||$('draftDialog').open||document.hidden)return;let access=token;refreshBusy=true;try{const c=await request('field');if(access!==token||$('guestDialog').open||$('draftDialog').open||currentTab==='prices')return;guests=c.requests;renderGuests();renderAgenda();renderDay();syncLabel()}catch{if(access===token)syncLabel(true)}finally{refreshBusy=false}}
 
 async function login(code){token=code.trim();$('loginError').textContent='';try{await refresh();sessionStorage.setItem(sessionKey,token);$('gate').hidden=true;$('fieldApp').hidden=false;$('signOut').hidden=false;return true}catch{token='';sessionStorage.removeItem(sessionKey);$('loginError').textContent=t('loginError');return false}}
-function logout(){token='';role='';prices=[];guests=[];benchmarks=[];sessionStorage.removeItem(sessionKey);$('priceList').replaceChildren();$('guestList').replaceChildren();$('agendaList').replaceChildren();$('fieldApp').hidden=true;$('signOut').hidden=true;$('gate').hidden=false;$('loginForm').reset();message('')}
+function logout(){token='';role='';prices=[];guests=[];benchmarks=[];sessionStorage.removeItem(sessionKey);$('priceList').replaceChildren();$('guestList').replaceChildren();$('agendaList').replaceChildren();$('dayList').replaceChildren();$('dayCounts').replaceChildren();dayEvents=[];clearDraft();$('guestName').textContent='';$('guestForm').reset();$('fieldApp').hidden=true;$('signOut').hidden=true;$('gate').hidden=false;$('loginForm').reset();message('')}
 $('loginForm').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;button.textContent=t('loading');await login($('accessCode').value);e.target.reset();button.disabled=false;button.textContent=t('signIn')};
 $('signOut').onclick=logout;$('refreshAll').onclick=async()=>{try{await refresh();message('')}catch{syncLabel(true);message(t('error'),true)}};
-function tab(which){currentTab=which;for(const [id,panel,key] of [['pricesTab','pricesPanel','prices'],['clientsTab','clientsPanel','guests'],['agendaTab','agendaPanel','agenda']]){$(id).setAttribute('aria-selected',which===key);$(panel).hidden=which!==key}message('');if(which!=='prices')syncField()}
-$('pricesTab').onclick=()=>tab('prices');$('clientsTab').onclick=()=>tab('guests');$('agendaTab').onclick=()=>tab('agenda');
+function tab(which){currentTab=which;for(const [id,panel,key] of [['dayTab','dayPanel','day'],['pricesTab','pricesPanel','prices'],['clientsTab','clientsPanel','guests'],['agendaTab','agendaPanel','agenda']]){$(id).setAttribute('aria-selected',which===key);$(panel).hidden=which!==key}message('');if(which==='day')renderDay();if(which!=='prices')syncField()}
+$('dayTab').onclick=()=>tab('day');$('pricesTab').onclick=()=>tab('prices');$('weekButton').onclick=()=>tab('agenda');$('clientsTab').onclick=()=>tab('guests');$('agendaTab').onclick=()=>tab('agenda');
 function renderBenchmark(id){
  const b=benchmarks.find(x=>x.tour_id===id);
  if(!b||!(Number(b.benchmark_eur)>0))return '';
@@ -55,6 +57,43 @@ $('priceList').addEventListener('submit',async e=>{e.preventDefault();const form
 const formatPhone=p=>String(p||'').trim().replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[^+0-9]/g,'');
 const tourName=id=>tours.find(x=>x.id===id)?.name||id;
 const egyptDate=(days=0)=>{const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const get=type=>Number(parts.find(p=>p.type===type)?.value);return new Date(Date.UTC(get('year'),get('month')-1,get('day')+days)).toISOString().slice(0,10)};
+function renderDay(){
+ const d=egyptDate(dayOffset),groups=ops.plan(guests,d,tours.map(x=>x.id));
+ $('todayButton').setAttribute('aria-pressed',String(dayOffset===0));$('tomorrowButton').setAttribute('aria-pressed',String(dayOffset===1));
+ $('dayDate').textContent=new Date(d+'T12:00:00Z').toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});$('dayDate').dateTime=d;
+ const sections=[['arrivals','arrivals'],['trips','dayTrips'],['departures','departures'],['staying','dayStaying']];
+ $('dayCounts').innerHTML=sections.map(([key,label])=>'<div class="day-count"><strong>'+groups[key].length+'</strong><span>'+esc(t(label))+'</span></div>').join('');
+ dayEvents=[];$('dayList').innerHTML=sections.filter(([key])=>groups[key].length).map(([key,label])=>'<section class="day-group"><h3>'+esc(t(label))+'</h3>'+groups[key].map(event=>dayCard(event,dayEvents.push(event)-1)).join('')+'</section>').join('')||'<p class="field-empty">'+esc(t('dayEmpty'))+'</p>';
+}
+function dayCard(event,index){
+ const {g,kind}=event,phone=formatPhone(g.phone),call=/^\+?\d{6,15}$/.test(phone);
+ const title=kind==='trip'?'<p class="day-event-title">'+esc(tourName(event.id))+'</p>':'';
+ const note=t(kind==='arrival'?(event.transfer==='planned'?'arrivalPlanned':event.transfer==='verify'?'arrivalVerify':'arrivalNone'):kind==='trip'?'tripNote':kind==='departure'?'departureNote':'stayNote');
+ return '<article class="day-card" data-kind="'+kind+'"><h4><bdi>'+esc(g.name)+'</bdi></h4>'+title+'<p>'+esc(g.adults+g.children)+' '+esc(t('guestCount'))+' · '+esc(g.hotel||t('notSet'))+' · <span class="day-room">'+esc(t('room'))+' <bdi>'+esc(g.hotel_room||'—')+'</bdi></span></p><p><bdi>'+esc(g.phone||t('notSet'))+'</bdi></p><p class="day-event-note">'+esc(note)+'</p><div class="guest-actions">'+(call?'<a class="btn outline" href="tel:'+esc(phone)+'">'+esc(t('call'))+'</a>':'')+'<button type="button" class="btn outline" data-guest="'+esc(g.id)+'">'+esc(t('edit'))+'</button><button type="button" class="btn primary" data-draft="'+index+'">'+esc(t('prepareDraft'))+'</button></div></article>';
+}
+$('todayButton').onclick=()=>{dayOffset=0;renderDay();syncField()};$('tomorrowButton').onclick=()=>{dayOffset=1;renderDay();syncField()};
+function updateDraftLink(){
+ const phone=formatPhone(draftEvent?.g.phone),value=$('draftText').value.trim(),valid=ops.canWhatsApp(phone)&&!!value;
+ $('openDraftWA').hidden=!valid;
+ if(valid)$('openDraftWA').href='https://wa.me/'+phone.slice(1)+'?text='+encodeURIComponent(value);
+ else $('openDraftWA').removeAttribute('href');
+ $('draftStatus').textContent=ops.canWhatsApp(phone)?'':t('draftNoPhone');
+}
+function setDraftLanguage(next){
+ if(draftLang)draftVariants[draftLang]=$('draftText').value;
+ draftLang=next==='fr'?'fr':'en';$('draftLanguage').value=draftLang;
+ $('draftText').value=draftVariants[draftLang]??ops.draft(draftEvent,draftLang,window.HP_TOUR_NAMES?.[draftLang],role==='owner'?'Florian':'Mina');updateDraftLink();
+}
+function openDraft(event){
+ if(!event)return;draftEvent=event;draftVariants={};draftLang='';
+ $('draftRecipient').textContent=event.g.name+' · '+(event.kind==='trip'?tourName(event.id):date(event.day));
+ setDraftLanguage(lang==='fr'?'fr':'en');$('draftDialog').showModal();
+}
+function clearDraft(){draftEvent=null;draftVariants={};draftLang='';$('draftText').value='';$('draftRecipient').textContent='';$('draftStatus').textContent='';$('openDraftWA').hidden=true;$('openDraftWA').removeAttribute('href');if($('draftDialog').open)$('draftDialog').close()}
+$('closeDraft').onclick=clearDraft;$('draftDialog').addEventListener('close',clearDraft);
+$('draftLanguage').onchange=()=>{if(draftEvent)setDraftLanguage($('draftLanguage').value)};
+$('draftText').oninput=updateDraftLink;
+$('copyDraft').onclick=async()=>{if(!draftEvent)return;try{await navigator.clipboard.writeText($('draftText').value);$('draftStatus').textContent=t('draftCopied')}catch{$('draftText').select();$('draftStatus').textContent=t('draftCopyFail')}};
 function renderAgenda(){const first=egyptDate(),last=egyptDate(6);const events=guests.filter(g=>g.status==='Confirmée').flatMap(g=>Object.entries(g.schedule||{}).filter(([id,d])=>g.tours.includes(id)&&d>=first&&d<=last).map(([id,d])=>({g,id,d}))).sort((a,b)=>a.d.localeCompare(b.d)||a.g.name.localeCompare(b.g.name));const days=[...new Set(events.map(e=>e.d))];$('agendaList').innerHTML=days.length?days.map(d=>'<section class="agenda-day"><h3>'+esc((d===first?t('today')+' · ':d===egyptDate(1)?t('tomorrow')+' · ':'')+date(d))+'</h3>'+events.filter(e=>e.d===d).map(({g,id})=>'<article class="guest-card agenda-card"><div><strong>'+esc(tourName(id))+'</strong><p><bdi>'+esc(g.name)+'</bdi> · '+(g.adults+g.children)+' '+esc(t('guestCount'))+'</p><p>'+esc(g.hotel||t('notSet'))+' · '+esc(t('room'))+' <bdi>'+esc(g.hotel_room||'—')+'</bdi></p></div><button class="btn outline" data-guest="'+esc(g.id)+'">'+esc(t('edit'))+'</button></article>').join('')+'</section>').join(''):'<p class="field-empty">'+esc(t('noAgenda'))+'</p>'}
 
 function renderGuests(){const query=$('guestSearch').value.toLowerCase(),now=egyptDate();let found=guests.filter(g=>(!upcoming||(g.departure>=now&&!['Annulée','Terminée'].includes(g.status)))&&[g.name,g.hotel,g.hotel_room,g.phone,...g.tours.map(tourName)].join(' ').toLowerCase().includes(query));$('guestList').innerHTML=found.length?found.map(g=>{const phone=formatPhone(g.phone),wa=phone.startsWith('+')&&/^\+\d{7,15}$/.test(phone)?'https://wa.me/'+phone.slice(1):null;const tourText=g.tours.map(id=>tourName(id)+(g.schedule?.[id]?' · '+date(g.schedule[id]):'')).join(' / ');return '<article class="guest-card"><div class="guest-top"><div><h3>'+esc(g.name)+'</h3><small>'+esc(date(g.arrival)+' → '+date(g.departure))+' · '+g.adults+' '+esc(t('adults'))+' / '+g.children+' '+esc(t('children'))+'</small></div><span class="guest-state">'+esc(t(statuses[g.status]||g.status))+'</span></div><div class="guest-facts"><div><small>'+esc(t('hotel'))+'</small><strong>'+esc(g.hotel||t('notSet'))+'</strong></div><div><small>'+esc(t('room'))+'</small><strong>'+esc(g.hotel_room||t('notSet'))+'</strong></div><div><small>'+esc(t('phone'))+'</small><strong><bdi>'+esc(g.phone||t('notSet'))+'</bdi></strong></div></div><p class="guest-tour">'+esc(tourText)+'</p><div class="guest-actions">'+(phone?'<a class="btn outline" href="tel:'+esc(phone)+'">'+esc(t('call'))+'</a>':'')+(wa?'<a class="btn outline" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer">'+esc(t('wa'))+'</a>':'')+(phone?'<button class="btn outline" data-copy-phone="'+esc(g.id)+'">'+esc(t('copyPhone'))+'</button>':'')+'<button class="btn primary" data-guest="'+esc(g.id)+'">'+esc(t('edit'))+'</button></div></article>'}).join(''):'<p class="field-empty">'+esc(guests.length?t('noResults'):t('noGuests'))+'</p>'}
@@ -62,8 +101,9 @@ $('guestSearch').oninput=renderGuests;
 $('upcomingFilter').onclick=()=>{upcoming=true;$('upcomingFilter').setAttribute('aria-pressed','true');$('allFilter').setAttribute('aria-pressed','false');renderGuests()};
 $('allFilter').onclick=()=>{upcoming=false;$('upcomingFilter').setAttribute('aria-pressed','false');$('allFilter').setAttribute('aria-pressed','true');renderGuests()};
 $('agendaList').onclick=$('guestList').onclick=async e=>{const b=e.target.closest('[data-guest]'),c=e.target.closest('[data-copy-phone]');if(c){const g=guests.find(x=>x.id===c.dataset.copyPhone);if(g?.phone){try{await navigator.clipboard.writeText(g.phone);message(t('copied'))}catch{message(g.phone)}}return}if(!b)return;const g=guests.find(x=>x.id===b.dataset.guest);if(!g)return;$('guestName').textContent=g.name;for(const k of ['id','hotel','hotel_room','phone'])$('guestForm').elements[k].value=g[k]||'';$('guestError').textContent='';$('guestDialog').showModal()};
+$('dayList').onclick=e=>{const b=e.target.closest('[data-draft]');if(b){const i=Number(b.dataset.draft);if(Number.isInteger(i))openDraft(dayEvents[i]);return}$('guestList').onclick(e)};
 $('closeGuest').onclick=()=>$('guestDialog').close();
-$('guestForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button[type=submit]');b.disabled=true;try{const out=await request('field','PATCH',f);guests=guests.map(g=>g.id===out.request.id?out.request:g);$('guestDialog').close();renderGuests();renderAgenda();message(t('contactSaved'))}catch{$('guestError').textContent=t('error')}finally{b.disabled=false}};
+$('guestForm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button[type=submit]');b.disabled=true;try{const out=await request('field','PATCH',f);guests=guests.map(g=>g.id===out.request.id?out.request:g);$('guestDialog').close();renderGuests();renderAgenda();renderDay();message(t('contactSaved'))}catch{$('guestError').textContent=t('error')}finally{b.disabled=false}};
 async function start(){if(!en){/* Load the language-specific catalogue from the same origin. */await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=ar?'/catalogue-ar.js':'/catalogue.js';s.onload=ok;s.onerror=fail;document.head.appendChild(s)});tours=window.HP_TOURS;}const saved=sessionStorage.getItem(sessionKey);if(saved)await login(saved)}
 start().catch(()=>{$('loginError').textContent=t('error')});
 if(typeof setInterval==='function')setInterval(syncField,60000);

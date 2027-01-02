@@ -5,11 +5,11 @@ import vm from 'node:vm';
 const code=f=>readFileSync(new URL('../public/'+f,import.meta.url),'utf8');
 function makeField(lang){
  const nodes=new Map();
- function el(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,children:[],dataset:{},classList:{toggle(){}},addEventListener(){},setAttribute(k,v){this[k]=v},replaceChildren(){this.innerHTML=''},querySelector(){return el('button')}});return nodes.get(id)}
+ function el(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,children:[],dataset:{},classList:{toggle(){}},addEventListener(){},setAttribute(k,v){this[k]=v},replaceChildren(){this.innerHTML=''},removeAttribute(k){delete this[k]},showModal(){this.open=true},close(){this.open=false},querySelector(){return el('button')}});return nodes.get(id)}
  const document={documentElement:{},getElementById:el,querySelectorAll:()=>[],createElement:()=>({}),head:{appendChild(s){run(s.src.slice(1));s.onload()} }};
  const context=vm.createContext({document,window:{},location:{search:'?lang='+lang},URLSearchParams,localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},fetch:async()=>{throw Error('Network disabled for tests')},console});
  function run(f){vm.runInContext(code(f),context)}
- run('catalogue-en.js');run('field-ar.js');run('field.js');
+ run('catalogue.js');run('catalogue-en.js');run('field-ar.js');run('field-ops.js');run('field.js');
  return {el,document,context,eval:s=>vm.runInContext(s,context)};
 }
 test('Field localisation: all strings, canonical trip IDs, persisted language and RTL',async()=>{
@@ -45,7 +45,7 @@ test('field automatic sync skips price editing and guest dialogs, refreshes agen
  await b.eval('syncField()');assert.equal(calls,0);
  b.el('guestDialog').open=true;b.eval("currentTab='agenda'");
  await b.eval('syncField()');assert.equal(calls,0);
- b.el('guestDialog').open=false;
+ b.el('guestDialog').open=false;b.el('draftDialog').open=true;await b.eval('syncField()');assert.equal(calls,0);b.el('draftDialog').open=false;
  await b.eval('syncField()');assert.equal(calls,1);
  assert.match(b.el('syncStatus').textContent,/آخر تحديث الساعة/);
 });
@@ -57,4 +57,43 @@ test('field endpoint shares only the public benchmark whitelist after role authe
  assert.ok(source.indexOf("if(!role)return json(401")<start);
  assert.match(route,/excursion_costs\?select=tour_id,benchmark_eur,benchmark_unit,benchmark_name,benchmark_url,benchmark_date&benchmark_eur=not.is.null/);
  assert.doesNotMatch(route,/select=\*|supplier_amount|additional_eur|benchmark_note|direct_cost_eur/);
+});
+
+import '../public/field-ops.js';
+const ops=globalThis.HP_FIELD_OPS;
+const d='2099-01-03',g=(id,change={})=>({id,name:'Guest '+id,status:'Confirmée',tours:['orange'],schedule:{},arrival:'2099-01-03',departure:'2099-01-08',adults:2,children:0,...change});
+test('daily operations distinguish arrival dates from actual scheduled airport welcome and avoid duplicate transfer',()=>{
+ const list=[g('transfer',{tours:['arrivee','orange'],schedule:{arrivee:d,orange:d}}),g('no-transfer'),g('unplanned',{tours:['arrivee']}),g('unconfirmed',{status:'Nouvelle',tours:['arrivee'],schedule:{arrivee:d}}),g('cancelled',{status:'Annulée'}),g('departing',{arrival:'2099-01-01',departure:d}),g('free',{arrival:'2099-01-01'}),g('outing',{arrival:'2099-01-01',schedule:{orange:d}}),g('advice',{arrival:'2099-01-01',tours:['conseil'],schedule:{conseil:d}}),g('unexpected',{arrival:'2099-01-04',schedule:{orange:d}})];
+ const x=ops.plan(list,d,['arrivee','orange','conseil']);
+ assert.deepEqual(x.arrivals.map(e=>[e.g.id,e.transfer]),[['no-transfer','none'],['transfer','planned'],['unplanned','verify']]);
+ assert.deepEqual(x.trips.map(e=>[e.g.id,e.id]),[['outing','orange'],['transfer','orange']]);
+ assert.deepEqual(x.departures.map(e=>e.g.id),['departing']);
+ assert.deepEqual(x.staying.map(e=>e.g.id),['advice','free']);
+ assert.equal(ops.plan(list,'2099-02-31',['orange']).arrivals.length,0);
+ assert.equal(ops.plan(list,'2099-01-04',['arrivee','orange','conseil']).arrivals[0].g.id,'unexpected');
+});
+test('FR and EN manual messages never imply a transfer without a planned airport service',()=>{
+ const arrival={kind:'arrival',g:g('test'),day:d,transfer:'none'};
+ assert.match(ops.draft(arrival,'fr',{},'Mina'),/si vous avez besoin d’aide/);
+ assert.doesNotMatch(ops.draft(arrival,'en',{},'Mina'),/airport welcome are planned/);
+ assert.match(ops.draft({...arrival,transfer:'planned'},'en',{},'Mina'),/flight number and landing time/);
+ const sortie=ops.draft({kind:'trip',g:g('test'),day:d,id:'orange'},'fr',{orange:'Orange Bay'},'Florian');
+ assert.match(sortie,/Florian/);assert.match(sortie,/Orange Bay/);assert.match(sortie,/point de rendez-vous/);
+ assert.match(ops.draft({kind:'departure',g:g('test'),day:d},'fr',{}),/Si vous avez besoin/);
+ assert.equal(ops.canWhatsApp('+20100000000'),true);assert.equal(ops.canWhatsApp('01000000000'),false);
+});
+test('daily dashboard renders FR, EN and Arabic, opens editable unsent WhatsApp drafts, and omits unconfirmed records',async()=>{
+ for(const lang of ['fr','en','ar']){
+  const b=makeField(lang);await new Promise(r=>setImmediate(r));
+  b.eval("role='field';guests=[{id:'one',name:'TEST & ARRIVAL',status:'Confirmée',tours:['arrivee'],schedule:{arrivee:egyptDate()},arrival:egyptDate(),departure:egyptDate(3),adults:2,children:0,phone:'+20100000000',hotel:'Example',hotel_room:'302'},{id:'two',name:'NO CONFIRMATION',status:'Nouvelle',tours:['orange'],schedule:{orange:egyptDate()},arrival:egyptDate(),departure:egyptDate(3),adults:2,children:0}];renderDay()");
+  assert.match(b.el('dayList').innerHTML,/TEST &amp; ARRIVAL/);
+  assert.match(b.el('dayList').innerHTML,/302/);assert.match(b.el('dayList').innerHTML,/tel:\+20100000000/);
+  assert.doesNotMatch(b.el('dayList').innerHTML,/NO CONFIRMATION/);
+  b.eval("openDraft(dayEvents[0]);setDraftLanguage('fr')");
+  assert.match(b.el('draftText').value,/numéro de vol/);assert.match(b.el('draftText').value,/Mina/);
+  assert.match(b.el('openDraftWA').href,/^https:\/\/wa\.me\/20100000000\?text=/);
+  b.el('draftText').value='Salut !';b.eval("setDraftLanguage('en');setDraftLanguage('fr')");
+  assert.equal(b.el('draftText').value,'Salut !');b.eval('clearDraft()');assert.equal(b.el('draftText').value,'');
+  b.eval("dayOffset=1;renderDay()");assert.match(b.el('dayList').innerHTML,lang==='ar'?/مفيش رحلة متسجلة/:lang==='en'?/No activity scheduled/:/Aucune sortie datée/);
+ }
 });
